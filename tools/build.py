@@ -400,8 +400,16 @@ def support_cards():
 </div>'''
     return out + '</div>'
 
+def source_date(src):
+    """'Last updated' date of a document maintained elsewhere, as (short, ISO), read from its own text."""
+    raw = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), src), encoding="utf-8").read()
+    d, month, y = re.search(r"Last updated:\s*(\d{1,2}) (\w+) (\d{4})", raw).groups()
+    months = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+    return f"{int(d)} {month[:3]} {y}", f"{y}-{months.index(month)+1:02d}-{int(d):02d}"
+
+NAVCALC_POLICY = "content/navcalc-privacy.html"
 DOCS = [
-  ("Privacy Policy","NavCalc","/privacy/navcalc/","28 Nov 2026","2026-11-28"),
+  ("Privacy Policy","NavCalc","/privacy/navcalc/",*source_date(NAVCALC_POLICY)),
   ("Privacy Policy","Pilotiq","/privacy/pilotiq/","29 Nov 2026","2026-11-29"),
   ("Terms of Service","Pilotiq","/terms/pilotiq/","29 Nov 2026","2026-11-29"),
 ]
@@ -690,7 +698,7 @@ def page_404():
 page_index(); page_support(); page_legal()
 for k in ORDER: page_app(k)
 # NavCalc: the policy is maintained in the app repository (Antonchik/navcalcapp, web/privacy.html)
-legal_from_file("/privacy/navcalc/", "content/navcalc-privacy.html", "NavCalc", "t-navcalc")
+legal_from_file("/privacy/navcalc/", NAVCALC_POLICY, "NavCalc", "t-navcalc")
 privacy_pilotiq()
 terms_pilotiq()
 redirect("/pilotiq_tos/", "/terms/pilotiq/")
