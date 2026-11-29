@@ -402,7 +402,7 @@ def support_cards():
 
 DOCS = [
   ("Privacy Policy","NavCalc","/privacy/navcalc/","28 Nov 2026","2026-11-28"),
-  ("Privacy Policy","Pilotiq","/privacy/pilotiq/",UPDATED_SHORT,UPDATED_ISO),
+  ("Privacy Policy","Pilotiq","/privacy/pilotiq/","29 Nov 2026","2026-11-29"),
   ("Terms of Service","Pilotiq","/terms/pilotiq/",UPDATED_SHORT,UPDATED_ISO),
 ]
 def docs_table():
@@ -546,7 +546,7 @@ def page_app(k):
     write(a["page"], s)
 
 # ---------------------------------------------------------------- legal docs
-def legal_page(path, title, app, sections, intro, body_cls):
+def legal_page(path, title, app, sections, intro, body_cls, updated=None):
     toc = "".join(f'<li><a href="#s{i+1}">{t}</a></li>' for i,(t,_) in enumerate(sections))
     body = "".join(f'<h2 id="s{i+1}"><span class="n">{i+1:02d}</span>{t}</h2>{c}' for i,(t,c) in enumerate(sections))
     s = head(f"{title} — {app}", f"{title} for the {app} mobile application by Anton Antonchik.", path, body_cls)
@@ -556,7 +556,7 @@ def legal_page(path, title, app, sections, intro, body_cls):
     <div class="crumbs rise"><a href="/">Home</a><span>/</span><a href="/legal/">Legal</a><span>/</span><span>{app}</span></div>
     <div style="margin-top:36px"><span class="eyebrow rise" data-d="1"><span class="dot"></span>{app}</span></div>
     <h1 class="rise" data-d="1" style="font-size:clamp(44px,7vw,92px);letter-spacing:-.05em;margin:22px 0 0">{title}</h1>
-    <div class="meta-row rise" data-d="2"><span class="tag">Effective {UPDATED}</span><span class="tag">Last updated {UPDATED}</span></div>
+    <div class="meta-row rise" data-d="2"><span class="tag">Effective {UPDATED}</span><span class="tag">Last updated {updated or UPDATED}</span></div>
     <div class="doc-layout">
       <aside class="toc"><details open><summary>Contents</summary><ol>{toc}</ol></details></aside>
       <article class="prose">
@@ -615,33 +615,35 @@ STORE_POLICY = {"apple": '<a href="https://www.apple.com/legal/privacy/" target=
                 "play": '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>',
                 "huawei": '<a href="https://consumer.huawei.com/en/privacy/privacy-policy/" target="_blank" rel="noopener">Huawei</a>'}
 
-def privacy(k, ads, purchases):
-    a = APPS[k]; n = a["name"]; e = a["email"]
+def privacy_pilotiq():
+    """Pilotiq privacy policy. Facts for 2.0 come from the app repository (tag v2.0.0):
+    RevenueCat is the only third-party SDK; no Firebase, no analytics, no crash reporting, no ads."""
+    a = APPS["pilotiq"]; n = a["name"]; e = a["email"]
     icons = [st[0] for st in a["stores"]]
     third = [
-      (" / ".join(STORE_NAME[i] for i in icons), "Distribution of the App" + (", processing of purchases and subscriptions" if purchases else "") + ". The stores may provide aggregated, anonymous download and crash statistics.", " · ".join(STORE_POLICY[i] for i in icons)),
-      ("Google Firebase (Analytics, Crashlytics)", "Anonymous usage statistics and crash reports that help improve stability.", "<a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">Firebase</a>"),
+      (" / ".join(STORE_NAME[i] for i in icons), "Distribution of the App and payment for purchases and subscriptions. The stores may provide aggregated, anonymous download and crash statistics.", " · ".join(STORE_POLICY[i] for i in icons)),
+      ("RevenueCat (RevenueCat, Inc.)", "Checking and restoring purchases: purchase history, an anonymous user identifier and the technical details listed above.", "<a href=\"https://www.revenuecat.com/privacy\" target=\"_blank\" rel=\"noopener\">RevenueCat</a>"),
+      ("Google Firebase (Analytics, Crashlytics) — versions before 2.0 only", "Anonymous usage statistics and crash reports that helped improve stability.", "<a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">Firebase</a>"),
     ]
-    if ads:
-        third.append(("Google AdMob", "Displaying advertisements in the free version of the App. AdMob may use the device advertising identifier, IP address and approximate location to show and measure ads.", "<a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">Google Ads</a>"))
     rows = "".join(f"<tr><td><strong>{t}</strong></td><td>{p}</td><td>{l}</td></tr>" for t,p,l in third)
     sections = [
       ("Who we are", f"<p>{n} (the “App”) is developed and published by <strong>Anton Antonchik</strong>, an independent developer (“I”, “we”, “us”). I am the controller of any personal data processed in connection with the App. You can reach me at any time at <a href=\"mailto:{e}\">{e}</a>.</p>"),
-      ("Summary", "<ul><li>The App does <strong>not</strong> require an account and does not ask for your name, email address or phone number.</li><li>Data you enter in the App is stored <strong>locally on your device</strong>.</li><li>I do <strong>not</strong> sell your personal data.</li><li>Limited technical data may be processed by the third-party services listed below.</li></ul>"),
-      ("Information we process", "<h3>Data stored on your device</h3><p>Settings, preferences and content you create in the App are stored locally on your device and are not transmitted to me.</p><h3>Technical and diagnostic data</h3><p>To keep the App stable, anonymous diagnostic information may be collected automatically: device model, operating system version, app version, crash logs and general usage events. This information does not identify you personally.</p>" + ("<h3>Advertising data</h3><p>If the App shows ads, the advertising partner may process your device’s advertising identifier, IP address and approximate (not precise) location. On iOS you will be asked for permission before any tracking, via App Tracking Transparency.</p>" if ads else "") + ("<h3>Purchases</h3><p>Purchases and subscriptions are processed entirely by the store. I never receive your payment card details; I only receive confirmation that a purchase is active.</p>" if purchases else "") + "<h3>Support correspondence</h3><p>If you email me, I receive your email address and the contents of your message. I use them only to answer you.</p>"),
-      ("How and why we use data", "<ul><li>To provide the App and its features (performance of a contract).</li><li>To diagnose crashes and improve the App (legitimate interest).</li>" + ("<li>To show advertising that funds the free version (consent, where required by law).</li>" if ads else "") + ("<li>To unlock paid content you have purchased (performance of a contract).</li>" if purchases else "") + "<li>To reply to your support requests (legitimate interest).</li></ul>"),
-      ("Third-party services", f"<p>The App relies on the following providers, each acting under its own privacy policy. Depending on the platform and version, not every service is active in every build.</p><div class=\"table-scroll\"><table><thead><tr><th>Service</th><th>Purpose</th><th>Policy</th></tr></thead><tbody>{rows}</tbody></table></div>"),
-      ("Data retention", "<p>Data stored on your device remains there until you delete it or uninstall the App. Diagnostic data is retained by the providers for the periods set out in their policies (typically up to 90 days for crash reports). Support emails are kept for as long as needed to resolve your request and then deleted.</p>"),
+      ("Summary", "<ul><li>The App does <strong>not</strong> require an account and does not ask for your name, email address or phone number.</li><li>Your study progress and settings are stored <strong>only on your device</strong>.</li><li>Purchases are paid through the App Store or Google Play and checked through RevenueCat. I never receive your payment card details.</li><li>From version 2.0 the App contains <strong>no advertising and no analytics</strong>.</li><li>I do <strong>not</strong> sell your personal data.</li></ul>"),
+      ("Information we process", "<h3>Data stored on your device</h3><p>Your study progress, settings and other content you create in the App are stored locally on your device and are not transmitted to me.</p><h3>Versions before 2.0</h3><p>Versions of the App before 2.0 may have collected anonymous diagnostic information through Google Firebase (Analytics, Crashlytics): device model, operating system version, app version, crash logs and general usage events. This information does not identify you personally. From version 2.0 the App contains no analytics, no crash reporting and no advertising.</p><h3>Support correspondence</h3><p>If you email me, I receive your email address and the contents of your message. I use them only to answer you.</p>"),
+      ("In-app purchases", f"<p>We use RevenueCat (RevenueCat, Inc.) to handle purchases. It processes your purchase history and an anonymous user identifier to check whether your Premium plan is active. We do not sell this data or use it for advertising. Your study progress is stored only on your device. To request deletion of your data, write to <a href=\"mailto:{e}\">{e}</a>.</p><p>To talk to the stores, RevenueCat also receives technical details: the app version, the operating system and its version, the device’s language, your IP address and the country of your store account. The payment itself is handled by the App Store or Google Play under their own privacy policies.</p>"),
+      ("How and why we use data", "<ul><li>To provide the App and its features (performance of a contract).</li><li>To unlock and restore the Premium plan you have purchased (performance of a contract).</li><li>To reply to your support requests (legitimate interest).</li><li>In versions before 2.0: to diagnose crashes and improve the App (legitimate interest).</li></ul>"),
+      ("Third-party services", f"<p>The App relies on the following providers, each acting under its own privacy policy.</p><div class=\"table-scroll\"><table><thead><tr><th>Service</th><th>Purpose</th><th>Policy</th></tr></thead><tbody>{rows}</tbody></table></div>"),
+      ("Data retention", "<p>Data stored on your device remains there until you delete it or uninstall the App. Purchase data held by RevenueCat is kept until you ask for its deletion or it is no longer needed to provide the Premium plan. Diagnostic data from versions before 2.0 is retained by Firebase for the periods set out in its policy (typically up to 90 days for crash reports). Support emails are kept for as long as needed to resolve your request and then deleted.</p>"),
       ("Your rights", f"<p>Depending on where you live (including under the EU/UK GDPR and the CCPA), you may have the right to access, correct, delete or export your personal data, to object to or restrict processing, and to withdraw consent at any time. To exercise these rights, email <a href=\"mailto:{e}\">{e}</a>. You also have the right to lodge a complaint with your local data protection authority.</p>"),
-      ("Deleting your data", f"<ul><li><strong>In-app data:</strong> uninstall the App — all locally stored data is removed.</li><li><strong>Support emails:</strong> write to <a href=\"mailto:{e}?subject=Data%20deletion\">{e}</a> with the subject “Data deletion”. Your correspondence will be deleted within 30 days.</li>" + ("<li><strong>Advertising identifier:</strong> reset or limit it in your device settings (iOS: Settings → Privacy &amp; Security → Tracking; Android: Settings → Google → Ads).</li>" if ads else "") + "</ul>"),
+      ("Deleting your data", f"<ul><li><strong>In-app data:</strong> uninstall the App — all locally stored data, including your study progress, is removed.</li><li><strong>Purchase data:</strong> write to <a href=\"mailto:{e}?subject=Data%20deletion\">{e}</a> to have the data held by RevenueCat deleted. The purchase itself stays with your store account and can be restored.</li><li><strong>Support emails:</strong> write to <a href=\"mailto:{e}?subject=Data%20deletion\">{e}</a> with the subject “Data deletion”. Your correspondence will be deleted within 30 days.</li></ul>"),
       ("Children", "<p>The App is not directed to children under 13 (or the equivalent minimum age in your country), and I do not knowingly collect personal data from children. If you believe a child has provided personal data, please get in touch and it will be deleted.</p>"),
       ("Security", "<p>I use reasonable technical and organisational measures to protect information. Data handled by third-party providers is protected by their own security programmes. No method of transmission or storage is completely secure, however.</p>"),
       ("International transfers", "<p>Third-party providers may process data on servers outside your country, including in the United States. Such transfers rely on appropriate safeguards such as the European Commission’s Standard Contractual Clauses.</p>"),
       ("Changes to this policy", "<p>This policy may be updated from time to time. The “Last updated” date at the top of this page shows when it was last revised. Material changes will be highlighted in the App or on this page.</p>"),
       ("Contact", f"<p>Questions about this policy or your data: <a href=\"mailto:{e}\">{e}</a>.<br>Developer: Anton Antonchik · <a href=\"{SITE}\">{SITE.replace('https://','')}</a></p>"),
     ]
-    intro = f"<strong>In short:</strong> {n} works without an account, keeps your data on your device, and never sells personal information. This page explains the details."
-    legal_page(f"/privacy/{k}/", "Privacy Policy", n, sections, intro, a["tint"])
+    intro = f"<strong>In short:</strong> {n} works without an account and keeps your study progress on your device. Purchases are checked through RevenueCat. From version 2.0 there is no advertising and no analytics. This page explains the details."
+    legal_page("/privacy/pilotiq/", "Privacy Policy", n, sections, intro, a["tint"], updated="29 November 2026")
 
 def terms_pilotiq():
     e = APPS["pilotiq"]["email"]
@@ -686,7 +688,7 @@ page_index(); page_support(); page_legal()
 for k in ORDER: page_app(k)
 # NavCalc: the policy is maintained in the app repository (Antonchik/navcalcapp, web/privacy.html)
 legal_from_file("/privacy/navcalc/", "content/navcalc-privacy.html", "NavCalc", "t-navcalc")
-privacy("pilotiq", ads=False, purchases=True)
+privacy_pilotiq()
 terms_pilotiq()
 redirect("/pilotiq_tos/", "/terms/pilotiq/")
 page_404()
