@@ -558,9 +558,13 @@ body.t-pilotiq .band .btn--primary{ background:#fff; border-color:#fff; color:va
 .shots:focus-visible{ outline-offset:-4px; }
 .phone{ flex:0 0 clamp(176px, 16.4vw, 200px); margin:0; scroll-snap-align:start; }
 .phone__f{ padding:7px; border-radius:28px; background:#0b0d12; box-shadow:0 2px 4px rgba(11,21,51,.08), 0 26px 44px -22px color-mix(in srgb, var(--tint) 55%, rgba(11,21,51,.5)); transition:transform .5s var(--ease); }
-.phone__f img{ width:100%; height:auto; aspect-ratio:54 / 93; border-radius:21px; background:#fff; }
+.phone__f img{ display:block; width:100%; height:auto; border-radius:21px; background:#fff; }
+/* finished marketing images (with their own device frame and caption) are shown without a frame of ours */
+.phone--art .phone__f{ padding:0; background:none; border-radius:24px; overflow:hidden; box-shadow:0 2px 4px rgba(11,21,51,.08), 0 26px 44px -22px color-mix(in srgb, var(--tint) 55%, rgba(11,21,51,.5)); }
+.phone--art .phone__f img{ border-radius:0; }
+.phone--art{ flex-basis:clamp(190px, 17vw, 212px); }
 .phone figcaption{ margin-top:14px; text-align:center; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
-@media (min-width:1000px){ .phone:nth-child(even){ margin-top:26px; } }
+@media (min-width:1000px){ .phone--device:nth-child(even){ margin-top:26px; } }
 @media (hover:hover){ .phone:hover .phone__f{ transform:translateY(-6px); } }
 
 /* phones: store buttons share one row */
