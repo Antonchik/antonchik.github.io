@@ -10,6 +10,7 @@ SITE = "https://anton.antonchik.com"
 UPDATED = "23 November 2026"
 UPDATED_ISO = "2026-11-23"
 UPDATED_SHORT = "23 Nov 2026"
+SITE_LASTMOD = "2026-12-01"   # last change to the non-document pages (sitemap)
 KOFI = "https://ko-fi.com/K3K56CCST"
 DEV_EMAIL = "support@antonchik.com"
 
@@ -34,17 +35,17 @@ I = {
 APPS = {
  "navcalc": dict(
    name="NavCalc", slug="navcalc", page="/navcalcapp_support/", tint="t-navcalc",
-   review=[("Rate on the App Store","https://apps.apple.com/app/id1586660769?action=write-review"),("Open in AppGallery","https://appgallery.cloud.huawei.com/ag/n/app/C104806419")],
-   store_names="the App Store and AppGallery",
+   review=[("Rate on the App Store","https://apps.apple.com/app/id1586660769?action=write-review"),("Rate on Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp")],
+   store_names="the App Store and Google Play",
    shots=[("Converter","Unit converter: distance, height, speed, vertical speed, gradient and time"),("Geodesy","Geodetic problems, magnetic field, intersection of radials, distance to the horizon"),
           ("Flight","Wind triangle, wind components, holding pattern, turns and segment calculation"),("Atmosphere","Standard atmosphere, airspeed, QNH/QFE and temperature correction"),
           ("Holding pattern","Holding pattern entry diagram showing a direct entry")],
    tagline="The flight navigation computer, rebuilt for your pocket.",
    short="A precise navigation calculator for pilots and aviation students — unit conversions, geodesy, wind triangles, ISA and a complete aviation reference in one calm interface.",
    category="Aviation · Utilities", email="navcalc@antonchik.com",
-   platforms="iOS · AppGallery",
+   platforms="iOS · Android",
    stores=[("apple","Download on the","App Store","https://apps.apple.com/app/navcalc/id1586660769"),
-           ("huawei","Explore it on","AppGallery","https://appgallery.cloud.huawei.com/ag/n/app/C104806419")],
+           ("play","Get it on","Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp")],
    features=[
      ("Unit conversions","Distance, height, speed, time, pressure, temperature and more — switch between unit systems instantly, without ambiguity."),
      ("Geodesy","Direct and inverse geodetic problems, magnetic variation for any location, intersection of two radials and distance to the horizon."),
@@ -78,12 +79,12 @@ APPS = {
      ("Exam tests","Hundreds of exam-style questions in air law, communications, meteorology, navigation, flight planning, aircraft general knowledge and more."),
      ("Detailed results","After each test you see every answer you gave, so you know exactly where to focus next."),
      ("Up-to-date database","Questions follow the current ULC requirements and reflect examinations held in Poland."),
-     ("Subscription","Unlock the full question bank with an auto-renewing subscription — cancel any time in your store account."),
+     ("Free to start, Premium to go further","Practise for free with daily limits. Premium adds My mistakes, spaced repetition, readiness per subject, all explanations and study notes — as a 1-month or 3-month subscription, or one-time Lifetime."),
      ("Polish &amp; English","All exams in Polish; PPL(A) and PPL(H) are also available in English."),
    ],
    faq=[
-     ("How do I cancel my subscription?","Subscriptions are managed by the store. On iPhone: Settings → your name → Subscriptions → Pilotiq → Cancel. On Android: Google Play → Profile → Payments &amp; subscriptions → Subscriptions → Pilotiq → Cancel. Cancel at least 24 hours before the renewal date to avoid the next charge."),
-     ("How do I restore my purchase on a new device?","Sign in with the same Apple ID or Google account you used to subscribe, open Pilotiq and use “Restore purchases”. If it does not work, email support with the date of purchase."),
+     ("How do I cancel my subscription?","Subscriptions are managed by the store. On iPhone: Settings → your name → Subscriptions → Pilotiq → Cancel. On Android: Google Play → Profile → Payments &amp; subscriptions → Subscriptions → Pilotiq → Cancel. Cancel at least 24 hours before the renewal date to avoid the next charge. Lifetime is a one-time purchase and never renews, so there is nothing to cancel."),
+     ("How do I restore my purchase on a new device?","Sign in with the same Apple ID or Google account you used to buy Premium, open Pilotiq and use “Restore purchases” in Profile or on the Premium purchase screen. If it does not work, email support with the date of purchase."),
      ("Can I get a refund?","Payments are processed by Apple or Google, so refunds are handled by them: request one at reportaproblem.apple.com or through your Google Play order history."),
      ("I think an answer in the question bank is wrong.","Please email the question text and the answer you believe is correct — every report is reviewed."),
    ],
@@ -708,7 +709,7 @@ DOC_DATES = {h: iso for _,_,h,_,iso in DOCS}
 DOC_DATES["/legal/"] = max(DOC_DATES.values())
 urls = ["/","/support/","/legal/"] + [APPS[k]["page"] for k in ORDER] + ["/privacy/navcalc/","/privacy/pilotiq/","/terms/pilotiq/"]
 with open(os.path.join(ROOT,"sitemap.xml"),"w") as f:
-    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DOC_DATES.get(u, UPDATED_ISO)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DOC_DATES.get(u, SITE_LASTMOD)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 with open(os.path.join(ROOT,"robots.txt"),"w") as f:
     f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 print("ok")
