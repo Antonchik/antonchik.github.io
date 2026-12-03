@@ -10,7 +10,7 @@ SITE = "https://anton.antonchik.com"
 UPDATED = "23 November 2026"
 UPDATED_ISO = "2026-11-23"
 UPDATED_SHORT = "23 Nov 2026"
-SITE_LASTMOD = "2026-12-01"   # last change to the non-document pages (sitemap)
+SITE_LASTMOD = "2026-12-03"   # last change to the non-document pages (sitemap)
 KOFI = "https://ko-fi.com/K3K56CCST"
 DEV_EMAIL = "support@antonchik.com"
 
@@ -37,27 +37,34 @@ APPS = {
    name="NavCalc", slug="navcalc", page="/navcalcapp_support/", tint="t-navcalc",
    review=[("Rate on the App Store","https://apps.apple.com/app/id1586660769?action=write-review"),("Rate on Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp")],
    store_names="the App Store and Google Play",
-   shots=[("Converter","Unit converter: distance, height, speed, vertical speed, gradient and time"),("Geodesy","Geodetic problems, magnetic field, intersection of radials, distance to the horizon"),
-          ("Flight","Wind triangle, wind components, holding pattern, turns and segment calculation"),("Atmosphere","Standard atmosphere, airspeed, QNH/QFE and temperature correction"),
-          ("Holding pattern","Holding pattern entry diagram showing a direct entry")],
+   shot_size=(540, 1174), shot_style="art",
+   shots=[("Air navigation","Air navigation calculations at hand: the NavCalc home screen"),("METAR decoded","METAR decoded: flight category and every group explained"),
+          ("Airport card","Airport card with runways, frequencies, the latest METAR and TAF"),("Weather codes","Weather codes reference for METAR and TAF"),
+          ("Final approach","Final approach profile with cold temperature correction"),("Temperature correction","Altimeter temperature correction according to ICAO Doc 8168"),
+          ("Wind components","Headwind and crosswind in the units you choose"),("Night mode","Night mode: red on black for a dark cockpit")],
    tagline="The flight navigation computer, rebuilt for your pocket.",
-   short="A precise navigation calculator for pilots and aviation students — unit conversions, geodesy, wind triangles, ISA and a complete aviation reference in one calm interface.",
+   short="An aviation calculator and reference for pilots, navigators and dispatchers — wind triangles, holding patterns, approach and cold-temperature corrections, METAR and TAF in plain words, ISA and a complete reference. No ads, no account, no subscription.",
    category="Aviation · Utilities", email="navcalc@antonchik.com",
    platforms="iOS · Android",
    stores=[("apple","Download on the","App Store","https://apps.apple.com/app/navcalc/id1586660769"),
            ("play","Get it on","Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp")],
    features=[
-     ("Unit conversions","Distance, height, speed, time, pressure, temperature and more — switch between unit systems instantly, without ambiguity."),
-     ("Geodesy","Direct and inverse geodetic problems, magnetic variation for any location, intersection of two radials and distance to the horizon."),
-     ("Flight tasks","Wind triangle, crosswind and headwind components, holding pattern entries and parameters of turn."),
-     ("Atmosphere","ISA values at altitude, TAS from IAS, QFE ⇄ QNH conversion and cold-temperature altimeter corrections."),
-     ("Reference","Aircraft, airline and airport data, the phonetic alphabet with Morse code and a large handbook of aviation abbreviations."),
-     ("AIRAC calendar","Always know when the next AIRAC cycle becomes effective — and the dates of the ones after it."),
+     ("Flight","Wind triangle with headwind and crosswind, holding patterns with entry sectors and PANS-OPS turn radius, turns, climb and descent between two points, and QFE height above the aerodrome."),
+     ("Approach and cold temperature","A final approach table on QNH or QFE with DME offset, start of descent and the corrected flight path angle. Altimeter temperature correction per ICAO Doc 8168 Vol III."),
+     ("Fuel and units","Fuel uplift check: compare the aircraft’s figures with the fuel truck and see the discrepancy in %. A converter for distance, height, speed, vertical speed, gradient, time, pressure, temperature and fuel."),
+     ("Meteo","International Standard Atmosphere at any altitude, exact CAS, TAS and Mach, QNH and QFE, pressure and density altitude, cloud base and freezing level."),
+     ("Weather in plain words","METAR and TAF for any airport by ICAO or IATA code. Tap any group of a report to read what it means, even if you have never decoded a METAR. Saved reports stay available offline."),
+     ("Geodesy","Distance and bearing on WGS-84 or PZ-90, magnetic variation (World Magnetic Model 2025), intersection of radials, distance to the horizon and the elevation of any point."),
+     ("Reference","About 7,700 airports with runways and frequencies, airlines, aircraft types, registration prefixes, about 1,000 abbreviations, METAR and TAF codes, the phonetic alphabet with audio, Morse code and the AIRAC calendar."),
+     ("Look and feel","Classic or Modern style, light or dark, and a red-on-black Night mode for night flights. Text size from 100 to 140 %, a help button on every screen, in English, Russian, Spanish and French."),
+     ("NavCalc Pro","One in-app purchase, no subscription: a METAR trend table for the last 3 hours, watched and recent aerodromes, saved reports and airport data offline, and background refresh. Everything else is free."),
    ],
    faq=[
-     ("Are the calculations suitable for real flight planning?","NavCalc is built carefully against published standards (including ICAO Doc 7488 for the atmosphere model), but it is a training and reference aid. Always verify results against approved sources and your aircraft documentation."),
-     ("Which standards does NavCalc use?","All common aviation units are supported. Atmosphere calculations follow the ICAO Standard Atmosphere (Doc 7488)."),
-     ("I found a wrong value or a missing abbreviation.","Thank you — please email the details (what you entered, what you expected, and your app version) and it will be corrected in a future update."),
+     ("Does NavCalc show ads or need an account?","No. There are no ads, no account and no subscription. Everything is free except the optional one-time NavCalc Pro purchase."),
+     ("What does NavCalc Pro include, and how do I restore it?","Pro adds the METAR trend table with the reports of the last 3 hours, watched and recent aerodromes, the history of saved reports, runways and frequencies offline, and background refresh of watched aerodromes. It is a single purchase, not a subscription. To restore it on a new device, use the restore option in the app while signed in to the store account you bought it with."),
+     ("Are the calculations suitable for real flight planning?","NavCalc is a training and reference tool. It follows published standards (ICAO Doc 8168, PANS-OPS, the ICAO Standard Atmosphere), but it does not replace approved flight documentation, charts or your aircraft’s navigation equipment. Always verify results against official sources."),
+     ("Where does the weather data come from?","METAR and TAF come from aviationweather.gov, the US Aviation Weather Center. It is not an official briefing source: use it for reference only."),
+     ("I found a wrong value or a missing abbreviation.","Thank you — please email the details (what you entered, what you expected, and your app version) and it will be corrected in a future update. You can also use “Report a problem” in About, which opens your mail app with the technical details; the app sends nothing itself."),
    ],
    legal=[("Privacy Policy","/privacy/navcalc/")],
  ),
@@ -65,28 +72,31 @@ APPS = {
    name="Pilotiq", slug="pilotiq", page="/pilotiq_support/", tint="t-pilotiq",
    review=[("Rate on the App Store","https://apps.apple.com/app/id6446788760?action=write-review"),("Rate on Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.pilotiq")],
    store_names="the App Store and Google Play",
-   shots=[("Exams","Exam list: PPL(A), PPL(H), PL(G) and PL(FB), in Polish and English"),("Subjects","Subjects of the PPL(A) exam: air law, communications, meteorology, navigation and more"),
-          ("Exam simulator","Exam simulator start screen: 12 questions, 30 minutes, 75 % to pass"),("Question","An exam question with four answer options"),
-          ("Result","Result screen: 12 of 12 correct, 100 %")],
+   shot_size=(540, 1083), shot_style="device",
+   shots=[("Subjects","Subjects of the PPL(A) exam with question counts: air law, communications, meteorology, navigation"),("Practice","A question with instant feedback and a Premium explanation"),
+          ("Exam simulation","Exam simulation with a timer: question 1 of 28"),("Study notes","Study notes topics for the PPL(A) exam"),
+          ("Reading","A study note: the Chicago Convention, ICAO, EASA and applicable law, with sources")],
    tagline="Your copilot for the ULC theory exam.",
-   short="Exam preparation for Polish pilot licence theory exams at ULC — PPL(A), PPL(H), PL(G) and PL(FB). Hundreds of questions across every subject, with PPL(A) and PPL(H) also available in English.",
+   short="Exam preparation for the Polish ULC theory exam — PPL(A), PPL(H), SPL and BPL. Questions for every subject, exam simulations, spaced repetition and a daily study plan, in Polish with an English preview for PPL(A) and PPL(H).",
    category="Education · Aviation", email="pilotiq@antonchik.com",
    platforms="iOS · Android",
-   stores=[("apple","Download on the","App Store","https://apps.apple.com/app/pilotiq/id6446788760"),
+   stores=[("apple","Download on the","App Store","https://apps.apple.com/app/pilotiq-ppl-ulc/id6446788760"),
            ("play","Get it on","Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.pilotiq")],
    features=[
-     ("Four licences","Aeroplane PPL(A), helicopter PPL(H), glider PL(G) and balloon PL(FB) — each with its own question bank."),
-     ("Exam tests","Hundreds of exam-style questions in air law, communications, meteorology, navigation, flight planning, aircraft general knowledge and more."),
-     ("Detailed results","After each test you see every answer you gave, so you know exactly where to focus next."),
-     ("Up-to-date database","Questions follow the current ULC requirements and reflect examinations held in Poland."),
-     ("Free to start, Premium to go further","Practise for free with daily limits. Premium adds My mistakes, spaced repetition, readiness per subject, all explanations and study notes — as a 1-month or 3-month subscription, or one-time Lifetime."),
-     ("Polish &amp; English","All exams in Polish; PPL(A) and PPL(H) are also available in English."),
+     ("Four licences","PPL(A) aeroplane, PPL(H) helicopter, SPL glider and BPL balloon — questions for every exam subject, separately for each licence."),
+     ("Learn with feedback","Instant feedback after every answer, bookmarks, and statistics on coverage and accuracy. The questions work offline."),
+     ("Exam simulations","A simulation for every subject, with a history of attempts and an approximate readiness estimate."),
+     ("Plan your exam","Set the exam date and a daily goal, keep a study streak and get reminders."),
+     ("Free to start, Premium to go further","Practise for free with daily limits. Premium adds My mistakes, spaced repetition, readiness per subject, all explanations and study notes — as Lifetime, or a 3-month plan with a 3-day free trial, or 1 month."),
+     ("Polish &amp; English","The interface is in Polish and English. Questions are in Polish, with an English preview for PPL(A) and PPL(H)."),
    ],
    faq=[
+     ("Is Pilotiq affiliated with ULC or EASA?","No. Pilotiq is independent and is not affiliated with, endorsed by or a product of ULC or EASA. The questions come from the publicly available ULC “Przykładowe pytania egzaminacyjne” (sample exam questions, page dated 1 August 2024). The exam itself uses ULC’s current question bank and the regulations in force."),
+     ("How accurate is the readiness estimate?","It is approximate and does not guarantee an exam result. The study materials do not replace ATO or DTO training or the current regulations."),
      ("How do I cancel my subscription?","Subscriptions are managed by the store. On iPhone: Settings → your name → Subscriptions → Pilotiq → Cancel. On Android: Google Play → Profile → Payments &amp; subscriptions → Subscriptions → Pilotiq → Cancel. Cancel at least 24 hours before the renewal date to avoid the next charge. Lifetime is a one-time purchase and never renews, so there is nothing to cancel."),
      ("How do I restore my purchase on a new device?","Sign in with the same Apple ID or Google account you used to buy Premium, open Pilotiq and use “Restore purchases” in Profile or on the Premium purchase screen. If it does not work, email support with the date of purchase."),
      ("Can I get a refund?","Payments are processed by Apple or Google, so refunds are handled by them: request one at reportaproblem.apple.com or through your Google Play order history."),
-     ("I think an answer in the question bank is wrong.","Please email the question text and the answer you believe is correct — every report is reviewed."),
+     ("I think an answer in the question bank is wrong.","Please email the question text and the answer you believe is correct — every report is reviewed. In the app you can also use “Report an error” on a question."),
    ],
    legal=[("Terms of Service","/terms/pilotiq/"),("Privacy Policy","/privacy/pilotiq/")],
  ),
@@ -468,7 +478,8 @@ def page_app(k):
     stores = stores_html(a) or f'<div class="meta-row"><span class="tag"><i></i>Available on {a["platforms"]}</span></div>'
     legal_dd = " · ".join(f'<a href="{h}">{t}</a>' for t,h in a["legal"])
     cat = a["category"].replace("&","&amp;")
-    shots = "".join(f'<figure class="phone"><div class="phone__f"><img src="/assets/shots/{k}-{i+1}.webp" alt="{a["name"]} screenshot — {alt}" width="540" height="930" loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>' for i,(cap,alt) in enumerate(a["shots"]))
+    sw, sh = a["shot_size"]
+    shots = "".join(f'<figure class="phone phone--{a["shot_style"]}"><div class="phone__f"><img src="/assets/shots/{k}-2026-{i+1}.webp" alt="{a["name"]} screenshot — {alt}" width="{sw}" height="{sh}" loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>' for i,(cap,alt) in enumerate(a["shots"]))
     rate = "".join(f'<a class="btn{" btn--primary" if i == 0 else ""}" href="{h}" target="_blank" rel="noopener">{t}{" " + I["arrow"] if i == 0 else ""}</a>' for i,(t,h) in enumerate(a["review"]))
     s += f'''<section class="page-hero">
   <div class="grid-bg" aria-hidden="true"></div>
@@ -500,7 +511,7 @@ def page_app(k):
     <div class="section-head">
       <span class="eyebrow reveal"><span class="idx">01</span> / Inside the app</span>
       <h2 class="reveal">Clear screens, <span class="serif">zero clutter.</span></h2>
-      <p class="lead reveal" data-d="1">Screenshots from the App Store listing.</p>
+      <p class="lead reveal" data-d="1">Screenshots from the App Store listing of the current version.</p>
     </div>
   </div>
   <div class="shots reveal" tabindex="0" role="region" aria-label="{a["name"]} screenshots">{shots}</div>
