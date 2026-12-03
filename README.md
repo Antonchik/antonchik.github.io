@@ -9,7 +9,7 @@ Developer site for Anton Antonchik's apps (NavCalc, Pilotiq): developer page, su
 | NavCalc | https://anton.antonchik.com/navcalcapp_support/ | https://anton.antonchik.com/privacy/navcalc/ | — |
 | Pilotiq | https://anton.antonchik.com/pilotiq_support/ | https://anton.antonchik.com/privacy/pilotiq/ | https://anton.antonchik.com/terms/pilotiq/ |
 
-General: `/support/`, `/legal/`. Old `antonchik.github.io/...` links keep working (GitHub Pages mirror); `/pilotiq_tos/` redirects to `/terms/pilotiq/`. `app-ads.txt` stays at the root.
+General: `/support/`, `/legal/`. Old `antonchik.github.io/...` links keep working (GitHub Pages mirror); `/pilotiq_tos/` redirects to `/terms/pilotiq/`.
 
 ## Structure
 
