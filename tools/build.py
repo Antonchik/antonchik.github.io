@@ -10,7 +10,7 @@ SITE = "https://anton.antonchik.com"
 UPDATED = "23 November 2026"
 UPDATED_ISO = "2026-11-23"
 UPDATED_SHORT = "23 Nov 2026"
-SITE_LASTMOD = "2026-12-03"   # last change to the non-document pages (sitemap)
+SITE_LASTMOD = "2026-12-07"   # last change to the non-document pages (sitemap)
 KOFI = "https://ko-fi.com/K3K56CCST"
 DEV_EMAIL = "support@antonchik.com"
 
@@ -37,11 +37,12 @@ APPS = {
    name="NavCalc", slug="navcalc", page="/navcalcapp_support/", tint="t-navcalc",
    review=[("Rate on the App Store","https://apps.apple.com/app/id1586660769?action=write-review"),("Rate on Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp")],
    store_names="the App Store and Google Play",
-   shot_size=(540, 1174), shot_style="art",
-   shots=[("Air navigation","Air navigation calculations at hand: the NavCalc home screen"),("METAR decoded","METAR decoded: flight category and every group explained"),
-          ("Airport card","Airport card with runways, frequencies, the latest METAR and TAF"),("Weather codes","Weather codes reference for METAR and TAF"),
-          ("Final approach","Final approach profile with cold temperature correction"),("Temperature correction","Altimeter temperature correction according to ICAO Doc 8168"),
-          ("Wind components","Headwind and crosswind in the units you choose"),("Night mode","Night mode: red on black for a dark cockpit")],
+   shot_size=(540, 1174), shot_style="art", shot_tag="2026b",
+   shots=[("Final approach profile","Final approach profile with cold temperature correction to Doc 8168"),("Holding pattern","Holding pattern: entry, timing and leg time with the diagram"),
+          ("METAR &amp; TAF decoded","METAR and TAF decoded: flight category and every group explained"),("Airport card","Airport card: runways, frequencies, latest METAR and TAF"),
+          ("Every tool at hand","Every tool at hand: wind triangle, wind components, holding pattern, turns, segments, fuel and more"),("Corrected altitudes","Corrected altitudes: Standard or Accurate method according to ICAO Doc 8168"),
+          ("Your cockpit, your look","Settings: Classic or Modern style, dark, Night mode and three app icons"),("Night mode","Night mode: red on black for a dark cockpit"),
+          ("Watched aerodromes","Watched aerodromes: flight category and weather at a glance"),("Reference","Reference: airlines, aircraft types, alphabet, abbreviations, AIRAC and weather codes")],
    tagline="The flight navigation computer, rebuilt for your pocket.",
    short="An aviation calculator and reference for pilots, navigators and dispatchers — wind triangles, holding patterns, approach and cold-temperature corrections, METAR and TAF in plain words, ISA and a complete reference. No ads, no account, no subscription.",
    category="Aviation · Utilities", email="navcalc@antonchik.com",
@@ -50,21 +51,21 @@ APPS = {
            ("play","Get it on","Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp")],
    features=[
      ("Flight","Wind triangle with headwind and crosswind, holding patterns with entry sectors and PANS-OPS turn radius, turns, climb and descent between two points, and QFE height above the aerodrome."),
-     ("Approach and cold temperature","A final approach table on QNH or QFE with DME offset, start of descent and the corrected flight path angle. Altimeter temperature correction per ICAO Doc 8168 Vol III."),
+     ("Approach and cold temperature","A final approach table on QNH or QFE with DME offset, start of descent, DA/MDA and the effective angle (VPA). Altimeter temperature correction per ICAO Doc 8168 Vol III, Standard (up to 4,000 m) or Accurate (up to 11,000 m)."),
      ("Fuel and units","Fuel uplift check: compare the aircraft’s figures with the fuel truck and see the discrepancy in %. A converter for distance, height, speed, vertical speed, gradient, time, pressure, temperature and fuel."),
      ("Meteo","International Standard Atmosphere at any altitude, exact CAS, TAS and Mach, QNH and QFE, pressure and density altitude, cloud base and freezing level."),
      ("Weather in plain words","METAR and TAF for any airport by ICAO or IATA code. Tap any group of a report to read what it means, even if you have never decoded a METAR. Saved reports stay available offline."),
      ("Geodesy","Distance and bearing on WGS-84 or PZ-90, magnetic variation (World Magnetic Model 2025), intersection of radials, distance to the horizon and the elevation of any point."),
      ("Reference","About 7,700 airports with runways and frequencies, airlines, aircraft types, registration prefixes, about 1,000 abbreviations, METAR and TAF codes, the phonetic alphabet with audio, Morse code and the AIRAC calendar."),
-     ("Look and feel","Classic or Modern style, light or dark, and a red-on-black Night mode for night flights. Text size from 100 to 140 %, a help button on every screen, in English, Russian, Spanish and French."),
-     ("NavCalc Pro","One in-app purchase, no subscription: a METAR trend table for the last 3 hours, watched and recent aerodromes, saved reports and airport data offline, and background refresh. Everything else is free."),
+     ("Look and feel","Classic or Modern style, light or dark, and a red-on-black Night mode for night flights. Units in one choice (ICAO, Metric or US), a start screen of your choice, text size from 100 to 140 % and a help button on every screen, in English, Russian, Spanish and French."),
+     ("NavCalc Pro","One in-app purchase, no subscription: the final approach profile, a METAR trend table for the last 3 hours, watched and recent aerodromes, saved reports and airport data offline, and background refresh. Everything else is free."),
    ],
    faq=[
      ("Does NavCalc show ads or need an account?","No. There are no ads, no account and no subscription. Everything is free except the optional one-time NavCalc Pro purchase."),
-     ("What does NavCalc Pro include, and how do I restore it?","Pro adds the METAR trend table with the reports of the last 3 hours, watched and recent aerodromes, the history of saved reports, runways and frequencies offline, and background refresh of watched aerodromes. It is a single purchase, not a subscription. To restore it on a new device, use the restore option in the app while signed in to the store account you bought it with."),
+     ("What does NavCalc Pro include, and how do I restore it?","Pro adds the final approach profile, the METAR trend table with the reports of the last 3 hours, watched and recent aerodromes, the history of saved reports, runways and frequencies offline, and background refresh of watched aerodromes. It is a single purchase, not a subscription. To restore it on a new device, use the restore option in the app while signed in to the store account you bought it with."),
      ("Are the calculations suitable for real flight planning?","NavCalc is a training and reference tool. It follows published standards (ICAO Doc 8168, PANS-OPS, the ICAO Standard Atmosphere), but it does not replace approved flight documentation, charts or your aircraft’s navigation equipment. Always verify results against official sources."),
      ("Where does the weather data come from?","METAR and TAF come from aviationweather.gov, the US Aviation Weather Center. It is not an official briefing source: use it for reference only."),
-     ("I found a wrong value or a missing abbreviation.","Thank you — please email the details (what you entered, what you expected, and your app version) and it will be corrected in a future update. You can also use “Report a problem” in About, which opens your mail app with the technical details; the app sends nothing itself."),
+     ("I found a wrong value or a missing abbreviation.","Thank you — please email the details (what you entered, what you expected, and your app version) and it will be corrected in a future update. You can also use “Report a problem” or “Suggest a feature” in About, which open your mail app with a message to the developer; the app sends nothing itself."),
    ],
    legal=[("Privacy Policy","/privacy/navcalc/")],
  ),
@@ -80,14 +81,14 @@ APPS = {
    short="Exam preparation for the Polish ULC theory exam — PPL(A), PPL(H), SPL and BPL. Questions for every subject, exam simulations, spaced repetition and a daily study plan, in Polish with an English preview for PPL(A) and PPL(H).",
    category="Education · Aviation", email="pilotiq@antonchik.com",
    platforms="iOS · Android",
-   stores=[("apple","Download on the","App Store","https://apps.apple.com/app/pilotiq-ppl-ulc/id6446788760"),
+   stores=[("apple","Download on the","App Store","https://apps.apple.com/app/pilotiq-ppl-spl-bpl/id6446788760"),
            ("play","Get it on","Google Play","https://play.google.com/store/apps/details?id=antonchik.anton.pilotiq")],
    features=[
      ("Four licences","PPL(A) aeroplane, PPL(H) helicopter, SPL glider and BPL balloon — questions for every exam subject, separately for each licence."),
      ("Learn with feedback","Instant feedback after every answer, bookmarks, and statistics on coverage and accuracy. The questions work offline."),
      ("Exam simulations","A simulation for every subject, with a history of attempts and an approximate readiness estimate."),
      ("Plan your exam","Set the exam date and a daily goal, keep a study streak and get reminders."),
-     ("Free to start, Premium to go further","Practise for free with daily limits. Premium adds My mistakes, spaced repetition, readiness per subject, all explanations and study notes — as Lifetime, or a 3-month plan with a 3-day free trial, or 1 month."),
+     ("Free to start, Premium to go further","Practise for free with daily limits. Premium adds My mistakes, spaced repetition, readiness per subject, explanations in all nine subjects and study notes for air law, meteorology, navigation and principles of flight — as Lifetime, a 3-month plan with a 3-day free trial, or 1 month."),
      ("Polish &amp; English","The interface is in Polish and English. Questions are in Polish, with an English preview for PPL(A) and PPL(H)."),
    ],
    faq=[
@@ -479,7 +480,7 @@ def page_app(k):
     legal_dd = " · ".join(f'<a href="{h}">{t}</a>' for t,h in a["legal"])
     cat = a["category"].replace("&","&amp;")
     sw, sh = a["shot_size"]
-    shots = "".join(f'<figure class="phone phone--{a["shot_style"]}"><div class="phone__f"><img src="/assets/shots/{k}-2026-{i+1}.webp" alt="{a["name"]} screenshot — {alt}" width="{sw}" height="{sh}" loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>' for i,(cap,alt) in enumerate(a["shots"]))
+    shots = "".join(f'<figure class="phone phone--{a["shot_style"]}"><div class="phone__f"><img src="/assets/shots/{k}-{a.get("shot_tag","2026")}-{i+1}.webp" alt="{a["name"]} screenshot — {alt}" width="{sw}" height="{sh}" loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>' for i,(cap,alt) in enumerate(a["shots"]))
     rate = "".join(f'<a class="btn{" btn--primary" if i == 0 else ""}" href="{h}" target="_blank" rel="noopener">{t}{" " + I["arrow"] if i == 0 else ""}</a>' for i,(t,h) in enumerate(a["review"]))
     s += f'''<section class="page-hero">
   <div class="grid-bg" aria-hidden="true"></div>
