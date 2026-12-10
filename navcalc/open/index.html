@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>NavCalc</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:12vh auto;padding:0 1.25rem;color:#1b1f2a}
+a.b{display:block;margin:.6rem 0;padding:.8rem 1rem;border-radius:10px;background:#1f3a8a;color:#fff;text-decoration:none;text-align:center}
+</style>
+</head>
+<body>
+<h1>NavCalc</h1>
+<p lang="en">This link opens a calculator in the NavCalc app. Get the app to use it.</p>
+<p lang="pl">Ten link otwiera kalkulator w aplikacji NavCalc. Zainstaluj aplikację, aby z niego skorzystać.</p>
+<a class="b" href="https://apps.apple.com/app/navcalc/id1586660769">App Store</a>
+<a class="b" href="https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp">Google Play</a>
+<script>
+var u=navigator.userAgent;
+if(/iPhone|iPad|iPod/.test(u))location.replace("https://apps.apple.com/app/navcalc/id1586660769");
+else if(/Android/.test(u))location.replace("https://play.google.com/store/apps/details?id=antonchik.anton.navcalcapp");
+</script>
+</body>
+</html>

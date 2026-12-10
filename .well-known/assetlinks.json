@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "antonchik.anton.navcalcapp",
+      "sha256_cert_fingerprints": [
+        "B9:7B:E1:59:E7:49:9C:DA:6C:1D:FC:77:D0:2F:41:6D:45:B1:1F:E1:4B:03:76:2A:FC:4C:B0:33:D3:45:0B:67"
+      ]
+    }
+  }
+]

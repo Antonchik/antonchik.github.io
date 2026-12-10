@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["X3MBD5M8RU.antonchik.anton.navcalcapp"],
+        "components": [{ "/": "/navcalc/open/*" }]
+      }
+    ]
+  }
+}
