@@ -10,7 +10,7 @@ SITE = "https://anton.antonchik.com"
 UPDATED = "23 November 2026"
 UPDATED_ISO = "2026-11-23"
 UPDATED_SHORT = "23 Nov 2026"
-SITE_LASTMOD = "2026-12-07"   # last change to the non-document pages (sitemap)
+SITE_LASTMOD = "2026-12-19"   # last change to the non-document pages (sitemap)
 KOFI = "https://ko-fi.com/K3K56CCST"
 DEV_EMAIL = "support@antonchik.com"
 
@@ -88,7 +88,7 @@ APPS = {
      ("Learn with feedback","Instant feedback after every answer, bookmarks, and statistics on coverage and accuracy. The questions work offline."),
      ("Exam simulations","A simulation for every subject, with a history of attempts and an approximate readiness estimate."),
      ("Plan your exam","Set the exam date and a daily goal, keep a study streak and get reminders."),
-     ("Free to start, Premium to go further","Practise for free with daily limits. Premium adds My mistakes, spaced repetition, readiness per subject, explanations in all nine subjects and study notes for air law, meteorology, navigation and principles of flight — as Lifetime, a 3-month plan with a 3-day free trial, or 1 month."),
+     ("Free to start, Premium to go further","Free: 30 answers a day and one exam simulation per subject. Premium adds My mistakes, spaced repetition, readiness per subject, and explanations and study notes in all nine subjects, with 82 diagrams — as Lifetime, a 3-month plan with a 3-day free trial, or 1 month."),
      ("Polish &amp; English","The interface is in Polish and English. Questions are in Polish, with an English preview for PPL(A) and PPL(H)."),
    ],
    faq=[
