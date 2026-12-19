@@ -45,9 +45,9 @@
     <div class="crumbs rise"><a href="/">Home</a><span>/</span><a href="/legal/">Legal</a><span>/</span><span>NavCalc</span></div>
     <div style="margin-top:36px"><span class="eyebrow rise" data-d="1"><span class="dot"></span>NavCalc</span></div>
     <h1 class="rise" data-d="1" style="font-size:clamp(40px,6.4vw,84px);letter-spacing:-.05em;margin:22px 0 0">NavCalc Privacy Policy</h1>
-    <div class="meta-row rise" data-d="2"><span class="tag">Last updated: 4 December 2026</span></div>
+    <div class="meta-row rise" data-d="2"><span class="tag">Last updated: 16 December 2026</span></div>
     <div class="doc-layout">
-      <aside class="toc"><details open><summary>Contents</summary><ol><li><a href="#s1">Summary</a></li><li><a href="#s2">Data stored on your device</a></li><li><a href="#s3">Online features: elevation, METAR and airports</a></li><li><a href="#s4">Purchases: NavCalc Pro</a></li><li><a href="#s5">Web version</a></li><li><a href="#s6">Legal basis</a></li><li><a href="#s7">Children</a></li><li><a href="#s8">Your rights</a></li><li><a href="#s9">Changes</a></li></ol></details></aside>
+      <aside class="toc"><details open><summary>Contents</summary><ol><li><a href="#s1">Summary</a></li><li><a href="#s2">Data stored on your device</a></li><li><a href="#s3">Online features: elevation, METAR, airports and NOTAM</a></li><li><a href="#s4">Purchases: NavCalc Pro and NOTAM briefing</a></li><li><a href="#s5">Web version</a></li><li><a href="#s6">Legal basis</a></li><li><a href="#s7">Children</a></li><li><a href="#s8">Your rights</a></li><li><a href="#s9">Changes</a></li></ol></details></aside>
       <article class="prose prose--plain">
 <p>
     This policy explains what data the NavCalc app for Android, iOS and the
@@ -66,6 +66,9 @@
     <li>If you buy NavCalc Pro on Android or iOS, RevenueCat checks the
       purchase. It receives an anonymous app user ID and your NavCalc
       purchase history, not your name, email address or payment card.</li>
+    <li>With a NOTAM briefing subscription, the codes of the airports you
+      open are sent to our NOTAM server with that anonymous app user ID, not
+      your name, email address or location.</li>
     <li>Coordinates you type into the elevation screen are sent to GeoNames
       to get the result. Airport codes can be sent to aviationweather.gov
       for the weather and airport screens.</li>
@@ -100,11 +103,32 @@
     copies at any time in Settings with <strong>Clear</strong>.
   </p>
   <p>
+    With a NOTAM briefing subscription, the app also keeps on your device the
+    NOTAM last received for each airport and flight information region it
+    asked for, so they can be shown when they cannot be loaded, the numbers
+    of the NOTAM you have already seen, so the new ones can be marked, and a
+    short-lived access pass from our NOTAM server. Deleting the app removes
+    them.
+  </p>
+  <p>
+    On Android and iOS, the shortcuts on the app icon (touch and hold it)
+    include the last airport and the last calculator you opened. The app
+    gives these names to your device's operating system to show them; they
+    stay on your device and are not sent to us.
+  </p>
+  <p>
     All calculations run on your device. The values you enter in them are not
     sent anywhere, except for the online features below.
   </p>
+  <p>
+    A link from another app or a web page can open a NavCalc calculator with
+    some values filled in. The app reads the link from your device's
+    operating system and keeps the values in memory only; it sends nothing
+    because of a link. The domain anton.antonchik.com is used only to verify
+    that such links belong to NavCalc.
+  </p>
 
-  <h2 id="s3">Online features: elevation, METAR and airports</h2>
+  <h2 id="s3">Online features: elevation, METAR, airports and NOTAM</h2>
   <p>
     The <strong>Point elevation</strong> screen sends the coordinates you
     enter to the GeoNames web service
@@ -120,7 +144,8 @@
     contain your airport code, and looks the airport up on your device. The
     files are saved in the app's storage on your device and reused until they
     are older than the age you choose in Settings; like your settings, they
-    are removed when you delete the app. The airport code (ICAO) is sent to
+    are removed when you delete the app. The airport code (ICAO, or the
+    airport's alternative code) is sent to
     aviationweather.gov each time you look up an airport on the METAR screen
     while you are online, to load its earlier reports, and each time you open
     an airport card with an ICAO code, to load its runways and frequencies.
@@ -130,17 +155,45 @@
     your device. It is off by default and uses no location or notifications.
   </p>
   <p>
-    As with any web request, GeoNames and aviationweather.gov also receive
-    your IP address. Requests are made only when you use these screens or
-    have turned on background refresh.
+    Runways and frequencies built into the app (from OurAirports) are read on
+    your device. <strong>Show on map</strong> on the airport card opens the
+    airport's coordinates in Apple Maps (iOS) or Google Maps (Android and the
+    web); the coordinates are sent to that map service only when you tap it,
+    under its own privacy policy.
+  </p>
+  <p>
+    <strong>NOTAM briefing</strong> is a subscription in the Android and iOS
+    apps. With it, each time you open an airport card with an ICAO code, the
+    app asks our NOTAM server, a service we run on Google Cloud (in a
+    Google Cloud region in Europe), for the NOTAM of that airport, over HTTPS. The
+    NOTAM data comes from official sources. To get a short-lived access pass,
+    the app sends the anonymous app user ID described under Purchases, which
+    the server uses to check the subscription with RevenueCat. The server does
+    not store the ID itself: it keeps a hash of it with the time of the last
+    pass for 2 days, to limit how often passes are issued, and the start of
+    that hash in its log lines for pass requests and errors. Then it sends the airport's
+    ICAO code (and, when that airport has no NOTAM in force, its alternative
+    code or, for some US airports, the code without the leading K), and the
+    codes of the flight information regions (FIRs) that the
+    server named for that airport. No account, name, email address or
+    location is sent. The app also asks the server, without any code or ID,
+    how recent its data is. Google Cloud logs every request to the server
+    with its path (which contains the airport code), time, result and your
+    IP address; these logs are kept for up to 30 days.
+  </p>
+  <p>
+    As with any web request, GeoNames, aviationweather.gov and our NOTAM
+    server also receive your IP address. Requests are made only when you use
+    these screens or have turned on background refresh.
   </p>
 
-  <h2 id="s4">Purchases: NavCalc Pro</h2>
+  <h2 id="s4">Purchases: NavCalc Pro and NOTAM briefing</h2>
   <p>
-    NavCalc Pro is a one-time purchase in the Android and iOS apps. The
+    NavCalc Pro is a one-time purchase in the Android and iOS apps; NOTAM
+    briefing is a subscription sold through the same stores. The
     payment is handled by Google Play or the App Store under their own
     privacy policies; we never receive your payment card details. To check
-    and restore the purchase, the app uses RevenueCat, a service of
+    and restore purchases, the app uses RevenueCat, a service of
     RevenueCat, Inc. (<a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>),
     which processes this data on our behalf:
   </p>
@@ -155,11 +208,12 @@
       address.</li>
   </ul>
   <p>
-    This data is used only to provide NavCalc Pro: to unlock it, to restore
-    it on another device and to follow refunds. It is not used for marketing or
+    This data is used only to provide NavCalc Pro and NOTAM briefing: to
+    unlock them, to restore
+    them on another device and to follow refunds. It is not used for marketing or
     tracking, not linked to other apps or websites, not sold, and it is sent
     over an encrypted (HTTPS) connection. The app also keeps on your device
-    whether Pro is active, so that Pro works offline. The app also reads the
+    whether Pro and the subscription are active, so that they work offline. The app also reads the
     country of your store account from the store through RevenueCat, only to
     make Pro free in countries where the store cannot take payments; the
     result is kept on your device. To have the data held
@@ -179,8 +233,8 @@
 
   <h2 id="s6">Legal basis</h2>
   <p>
-    Where the GDPR or a similar law applies: the elevation, METAR and airport
-    requests are made to provide the feature you asked for, and the purchase
+    Where the GDPR or a similar law applies: the elevation, METAR, airport
+    and NOTAM requests are made to provide the feature you asked for, and the purchase
     data is processed to perform the purchase you made; delivering the web
     version's files relies on our legitimate interest in running the app.
   </p>
@@ -194,8 +248,9 @@
 
   <h2 id="s8">Your rights</h2>
   <p>
-    We do not hold personal data about you on our own servers, because the app
-    has none; RevenueCat holds the purchase data above on our behalf. For
+    Our NOTAM server keeps only the request logs (airport code and IP address,
+    up to 30 days) and the hash of the app user ID described above; we hold
+    no other personal data about you. RevenueCat holds the purchase data above on our behalf. For
     data processed by Google (web hosting and Google Play), Apple (the App
     Store), GeoNames or aviationweather.gov, you can contact them directly, or contact us at
     <a href="mailto:navcalc@antonchik.com">navcalc@antonchik.com</a> and we will
@@ -209,7 +264,9 @@
     technical details listed there (app version and build, platform and
     system version, device model, app language, theme, text size, the store
     region and whether Pro is active); nothing is sent until you send it
-    yourself. Suggest a feature works the same way and carries only the app
+    yourself. Report a data error on the airport card works the same way and
+    adds the airport's codes, name, coordinates, elevation and the sources
+    the card showed. Suggest a feature works the same way and carries only the app
     version and build. Rate the app opens the store's own page or rating
     window; the app does not see your rating or review. Become a beta tester
     opens a prefilled message to this address asking to join testing, with a
