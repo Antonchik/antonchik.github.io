@@ -1,1 +1,7 @@
 /navcalc/open/:key /navcalc/open/ 302
+/flightlines_support/ /airknot_support/ 301
+/flightlines_support /airknot_support/ 301
+/privacy/flightlines/ /privacy/airknot/ 301
+/privacy/flightlines /privacy/airknot/ 301
+/terms/flightlines/ /terms/airknot/ 301
+/terms/flightlines /terms/airknot/ 301

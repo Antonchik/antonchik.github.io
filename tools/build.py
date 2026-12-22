@@ -104,7 +104,7 @@ APPS = {
    legal=[("Terms of Service","/terms/pilotiq/"),("Privacy Policy","/privacy/pilotiq/")],
  ),
  "flightlines": dict(
-   name="Airknot", slug="flightlines", page="/flightlines_support/", tint="t-flightlines", status="soon",
+   name="Airknot", slug="flightlines", page="/airknot_support/", tint="t-flightlines", status="soon",
    fullname="Airknot: Air Traffic Puzzle",
    tagline="Tap a plane, watch it fly. Clear the sky without a single collision.",
    short="A calm, clever puzzle about planes and their contrails. Tap a plane and it flies straight ahead; it can only leave if nothing is in its way. Find the right order and clear every plane. Free, with one optional purchase that removes ads.",
@@ -129,7 +129,7 @@ APPS = {
      ("How do I change my ad choices?","In the game, open Settings → Privacy choices to review your consent. On iPhone you can also change tracking permission in Settings → Privacy &amp; Security → Tracking."),
      ("Can I use it to train for air traffic control?","No. Airknot is a puzzle game. It is not air traffic control training and must not be used for real flight or ATC operations. The radio calls are stylised and the airport layouts are simplified."),
    ],
-   legal=[("Privacy Policy","/privacy/flightlines/"),("Terms of Service","/terms/flightlines/")],
+   legal=[("Privacy Policy","/privacy/airknot/"),("Terms of Service","/terms/airknot/")],
  ),
 }
 ORDER = ["navcalc","pilotiq","flightlines"]
@@ -199,7 +199,7 @@ def foot():
       </div>
       <div><h2 class="footer__h">Apps</h2><ul>{apps}</ul></div>
       <div><h2 class="footer__h">Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="mailto:{DEV_EMAIL}">{DEV_EMAIL}</a></li><li><a href="{KOFI}" target="_blank" rel="noopener">Support my work</a></li></ul></div>
-      <div><h2 class="footer__h">Legal</h2><ul><li><a href="/legal/">All documents</a></li><li><a href="/privacy/navcalc/">Privacy · NavCalc</a></li><li><a href="/privacy/pilotiq/">Privacy · Pilotiq</a></li><li><a href="/terms/pilotiq/">Terms · Pilotiq</a></li><li><a href="/privacy/flightlines/">Privacy · Airknot</a></li><li><a href="/terms/flightlines/">Terms · Airknot</a></li></ul></div>
+      <div><h2 class="footer__h">Legal</h2><ul><li><a href="/legal/">All documents</a></li><li><a href="/privacy/navcalc/">Privacy · NavCalc</a></li><li><a href="/privacy/pilotiq/">Privacy · Pilotiq</a></li><li><a href="/terms/pilotiq/">Terms · Pilotiq</a></li><li><a href="/privacy/airknot/">Privacy · Airknot</a></li><li><a href="/terms/airknot/">Terms · Airknot</a></li></ul></div>
     </div>
     <div class="footer__big" aria-hidden="true">Antonchik</div>
     <div class="footer__bottom">
@@ -463,8 +463,8 @@ DOCS = [
   ("Privacy Policy","NavCalc","/privacy/navcalc/",*source_date(NAVCALC_POLICY)),
   ("Privacy Policy","Pilotiq","/privacy/pilotiq/","29 Nov 2026","2026-11-29"),
   ("Terms of Service","Pilotiq","/terms/pilotiq/","19 Dec 2026","2026-12-19"),
-  ("Privacy Policy","Airknot","/privacy/flightlines/",*hand_date("privacy/flightlines/index.html")),
-  ("Terms of Service","Airknot","/terms/flightlines/","22 Dec 2026","2026-12-22"),
+  ("Privacy Policy","Airknot","/privacy/airknot/",*hand_date("privacy/airknot/index.html")),
+  ("Terms of Service","Airknot","/terms/airknot/","22 Dec 2026","2026-12-22"),
 ]
 def docs_table():
     out = '<div class="docs reveal">'
@@ -747,10 +747,10 @@ def terms_flightlines():
       ("Agreement", "<p>This Terms of Service Agreement (“Agreement”) is between you (“User” or “you”) and <strong>Anton Antonchik</strong>, the developer of the Airknot: Air Traffic Puzzle mobile game (“Airknot”, “we”, “our” or “us”; the “Game”) for iOS and Android. By downloading or using the Game, you agree to be bound by this Agreement. If you do not agree, do not use the Game.</p><p>If you obtained the Game from the Apple App Store, this Agreement supplements Apple’s <a href=\"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\" target=\"_blank\" rel=\"noopener\">Licensed Application End User License Agreement</a>.</p>"),
       ("Use of the Game", "<p>We grant you a limited, non-exclusive, non-transferable, revocable licence to use the Game for your personal, non-commercial entertainment. You may not modify, copy, distribute, reverse engineer, create derivative works from, transfer or sell the Game or any part of it.</p>"),
       ("A puzzle game, not training", "<p>Airknot is a puzzle game made for entertainment. It is not air traffic control training and must not be used for real flight, flight planning or air traffic control operations. The radio calls are stylised, and the airport layouts are simplified and based on OurAirports data.</p>"),
-      ("Advertising", "<p>The Game is free and shows advertising through Google AdMob. Rewarded videos are shown only when you choose to watch one, for an extra booster, an extra attempt or a double daily reward. Ads between levels are shown after a cleared level. The content of ads is provided by third parties and we do not control it. How advertising uses your data, and how to change your consent, is described in the <a href=\"/privacy/flightlines/\">Privacy Policy</a>.</p>"),
+      ("Advertising", "<p>The Game is free and shows advertising through Google AdMob. Rewarded videos are shown only when you choose to watch one, for an extra booster, an extra attempt or a double daily reward. Ads between levels are shown after a cleared level. The content of ads is provided by third parties and we do not control it. How advertising uses your data, and how to change your consent, is described in the <a href=\"/privacy/airknot/\">Privacy Policy</a>.</p>"),
       ("Remove ads purchase", "<p>The Game offers one in-app purchase, “Remove ads”. It is a one-time purchase that does not renew and is not a subscription. It removes the ads between levels and adds 10 hints. Rewarded ads remain available if you choose to watch them.</p><p>The price is shown in the store before you buy and may vary by country. Payment is charged to your Apple ID or Google account at confirmation of purchase. If you reinstall the Game or change your device, use “Restore purchases” in Settings while signed in to the store account used for the purchase.</p>"),
       ("Refunds", "<p>Payments are processed by Apple or Google, and refunds are governed by their policies. You can request a refund at <a href=\"https://reportaproblem.apple.com\" target=\"_blank\" rel=\"noopener\">reportaproblem.apple.com</a> or via your Google Play order history.</p>"),
-      ("Privacy", "<p>Your use of the Game is also governed by the <a href=\"/privacy/flightlines/\">Airknot Privacy Policy</a>, which is incorporated into this Agreement by reference.</p>"),
+      ("Privacy", "<p>Your use of the Game is also governed by the <a href=\"/privacy/airknot/\">Airknot Privacy Policy</a>, which is incorporated into this Agreement by reference.</p>"),
       ("Intellectual property", "<p>The Game, its design, levels, sounds and other original content, and all related intellectual property rights, are owned by us or our licensors. Airport data is derived from OurAirports. You may not use any trademarks, logos or other proprietary designations without our prior written consent.</p>"),
       ("Disclaimer of warranties", "<p>The Game is provided “as is” and “as available”, without warranties of any kind, whether express or implied. We do not warrant that the Game will be error-free or uninterrupted, or that defects will be corrected.</p>"),
       ("Limitation of liability", "<p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, punitive or consequential damages arising out of or in connection with this Agreement or the use of the Game, even if advised of the possibility of such damages. Nothing in this Agreement limits liability that cannot be limited under applicable consumer law.</p>"),
@@ -760,7 +760,7 @@ def terms_flightlines():
       ("Contact", f"<p>Questions about these terms: <a href=\"mailto:{e}\">{e}</a>.</p>"),
     ]
     intro = "<strong>In short:</strong> Airknot is a free puzzle game with ads. One optional purchase, “Remove ads”, is paid once and never renews. The game is not air traffic control training."
-    legal_page("/terms/flightlines/", "Terms of Service", "Airknot", sections, intro, "t-flightlines", updated="22 December 2026")
+    legal_page("/terms/airknot/", "Terms of Service", "Airknot", sections, intro, "t-flightlines", updated="22 December 2026")
 
 def redirect(path, to):
     write(path, f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body style="background:#f6f7fb;color:#0b1533;font-family:system-ui;padding:40px"><a href="{to}" style="color:#0a3492">Continue to {to}</a></body></html>\n')
@@ -792,7 +792,7 @@ page_404()
 
 DOC_DATES = {h: iso for _,_,h,_,iso in DOCS}
 DOC_DATES["/legal/"] = max(DOC_DATES.values())
-urls = ["/","/support/","/legal/"] + [APPS[k]["page"] for k in ORDER] + ["/privacy/navcalc/","/privacy/pilotiq/","/terms/pilotiq/","/privacy/flightlines/","/terms/flightlines/"]
+urls = ["/","/support/","/legal/"] + [APPS[k]["page"] for k in ORDER] + ["/privacy/navcalc/","/privacy/pilotiq/","/terms/pilotiq/","/privacy/airknot/","/terms/airknot/"]
 with open(os.path.join(ROOT,"sitemap.xml"),"w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DOC_DATES.get(u, SITE_LASTMOD)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 with open(os.path.join(ROOT,"robots.txt"),"w") as f:
