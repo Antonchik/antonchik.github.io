@@ -31,7 +31,7 @@ I = {
  "mark": '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b7ea"/><stop offset="1" stop-color="#5f7cc6"/></linearGradient></defs><path d="M31.7 85.6A38.3 38.3 0 1 1 68.3 85.6L60.6 62.5H39.4Z" fill="url(#lgF)"/><path d="M50 27.5 57 59H43Z" fill="#ffcf33"/><g fill="none" stroke="#0a3492" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M31.7 85.6A38.3 38.3 0 1 1 68.3 85.6"/><path d="M31.7 85.6 50 13.7 68.3 85.6M39.4 62.5H60.6"/></g></svg>',
 }
 
-I["flightlines"] = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 25c6 0 8-6 12.5-6s5.500 3.500 9 0" opacity=".55" stroke-dasharray="2 3"/><path d="M27.500 5.500 11.500 11l5.500 4.200 3.300 7.300Z" fill="currentColor" fill-opacity=".2"/><path d="M27.500 5.500 17 15.200"/></svg>'
+I["flightlines"] = '<img src="/assets/apps/airknot.webp" alt="Airknot app icon" width="512" height="512" decoding="async">'
 
 # ---------------------------------------------------------------- data
 APPS = {

@@ -467,9 +467,9 @@ h1,h2,h3{ margin:0; font-weight:600; letter-spacing:-.035em; line-height:1.03; c
 .t-navcalc{ --tint:var(--navy); }
 .t-pilotiq{ --tint:var(--crimson); }
 .t-oss{ --tint:var(--sky); }
-.t-flightlines{ --tint:#0a8a93; }
+.t-flightlines{ --tint:#2a62c9; }
 body.t-pilotiq{ --accent:var(--crimson); }
-body.t-flightlines{ --accent:#0a8a93; }
+body.t-flightlines{ --accent:#2a62c9; }
 body.t-pilotiq .grad{ background:linear-gradient(100deg, var(--crimson), #ff5a78); -webkit-background-clip:text; background-clip:text; }
 
 @media (prefers-reduced-motion:reduce){
