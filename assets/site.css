@@ -298,7 +298,7 @@ h1,h2,h3{ margin:0; font-weight:600; letter-spacing:-.035em; line-height:1.03; c
 
 /* ---------- Support ---------- */
 .support-grid{ display:grid; gap:18px; }
-@media (min-width:700px){ .support-grid{ grid-template-columns:repeat(3, 1fr); } }
+@media (min-width:700px){ .support-grid{ grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); } }
 @media (min-width:700px) and (max-width:899px){ .contact{ padding:22px; } .contact .mail{ font-size:12.5px; } }
 .contact{ padding:28px; display:flex; flex-direction:column; gap:14px; min-height:220px; }
 .contact .app__top{ gap:14px; }
@@ -467,7 +467,9 @@ h1,h2,h3{ margin:0; font-weight:600; letter-spacing:-.035em; line-height:1.03; c
 .t-navcalc{ --tint:var(--navy); }
 .t-pilotiq{ --tint:var(--crimson); }
 .t-oss{ --tint:var(--sky); }
+.t-flightlines{ --tint:#0a8a93; }
 body.t-pilotiq{ --accent:var(--crimson); }
+body.t-flightlines{ --accent:#0a8a93; }
 body.t-pilotiq .grad{ background:linear-gradient(100deg, var(--crimson), #ff5a78); -webkit-background-clip:text; background-clip:text; }
 
 @media (prefers-reduced-motion:reduce){

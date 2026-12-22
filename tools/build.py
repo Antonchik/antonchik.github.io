@@ -31,6 +31,8 @@ I = {
  "mark": '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b7ea"/><stop offset="1" stop-color="#5f7cc6"/></linearGradient></defs><path d="M31.7 85.6A38.3 38.3 0 1 1 68.3 85.6L60.6 62.5H39.4Z" fill="url(#lgF)"/><path d="M50 27.5 57 59H43Z" fill="#ffcf33"/><g fill="none" stroke="#0a3492" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M31.7 85.6A38.3 38.3 0 1 1 68.3 85.6"/><path d="M31.7 85.6 50 13.7 68.3 85.6M39.4 62.5H60.6"/></g></svg>',
 }
 
+I["flightlines"] = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 25c6 0 8-6 12.5-6s5.500 3.500 9 0" opacity=".55" stroke-dasharray="2 3"/><path d="M27.500 5.500 11.500 11l5.500 4.200 3.300 7.300Z" fill="currentColor" fill-opacity=".2"/><path d="M27.500 5.500 17 15.200"/></svg>'
+
 # ---------------------------------------------------------------- data
 APPS = {
  "navcalc": dict(
@@ -101,8 +103,36 @@ APPS = {
    ],
    legal=[("Terms of Service","/terms/pilotiq/"),("Privacy Policy","/privacy/pilotiq/")],
  ),
+ "flightlines": dict(
+   name="Flightlines", slug="flightlines", page="/flightlines_support/", tint="t-flightlines", status="soon",
+   fullname="Flightlines Air Traffic Puzzle",
+   tagline="Tap a plane, watch it fly. Clear the sky without a single collision.",
+   short="A calm, clever puzzle about planes and their contrails. Tap a plane and it flies straight ahead; it can only leave if nothing is in its way. Find the right order and clear every plane. Free, with one optional purchase that removes ads.",
+   category="Games · Puzzle", email="flightlines@antonchik.com",
+   platforms="iOS · Android",
+   stores=[],
+   features=[
+     ("Tap a plane, watch it fly","A plane flies straight ahead and can only leave if nothing is in its way up to the edge of the sky. Its white contrail follows like a snake."),
+     ("200 levels","From a few planes to a sky of a hundred."),
+     ("Every board is solvable","No luck, only order: find the right sequence and clear every plane without a collision."),
+     ("Storms, fuel and more","Storms, fuel, fog, restricted airspace and medevac flights keep the puzzles fresh."),
+     ("Daily puzzle","A new puzzle every day on the runway layout of a real airport, with one fact about it."),
+     ("Free flight and boosters","Endless new boards after the campaign. Boosters — hint, tow, radar and shield — help when you are stuck."),
+     ("ATC radio","English ATC-style radio calls and optional airfield ambience."),
+     ("Calm by design","Light and dark design, gentle haptics, no timers, and it plays offline."),
+     ("Five languages","English, Russian, Polish, Spanish and French."),
+   ],
+   faq=[
+     ("Is Flightlines free?","Yes. Everything is free; the game shows ads. One optional in-app purchase, “Remove ads”, removes the ads between levels and adds 10 hints. Rewarded ads stay available if you choose to watch them for an extra booster, an extra attempt or a double daily reward."),
+     ("Do I need an account or an internet connection?","No account is needed and the game plays offline. Your progress, stars and streaks are stored on your device only."),
+     ("How do I restore my purchase?","Open Settings in the game and tap “Restore purchases” while signed in to the Apple ID or Google account you bought it with. If it does not work, email support with the date of purchase."),
+     ("How do I change my ad choices?","In the game, open Settings → Privacy choices to review your consent. On iPhone you can also change tracking permission in Settings → Privacy &amp; Security → Tracking."),
+     ("Can I use it to train for air traffic control?","No. Flightlines is a puzzle game. It is not air traffic control training and must not be used for real flight or ATC operations. The radio calls are stylised and the airport layouts are simplified."),
+   ],
+   legal=[("Privacy Policy","/privacy/flightlines/"),("Terms of Service","/terms/flightlines/")],
+ ),
 }
-ORDER = ["navcalc","pilotiq"]
+ORDER = ["navcalc","pilotiq","flightlines"]
 
 PKGS = [
  ("isa","International Standard Atmosphere for Dart &amp; Flutter. Physical characteristics of a standard or customised atmosphere at any altitude up to 80 km, according to ICAO Doc 7488.","https://pub.dev/packages/isa"),
@@ -169,7 +199,7 @@ def foot():
       </div>
       <div><h2 class="footer__h">Apps</h2><ul>{apps}</ul></div>
       <div><h2 class="footer__h">Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="mailto:{DEV_EMAIL}">{DEV_EMAIL}</a></li><li><a href="{KOFI}" target="_blank" rel="noopener">Support my work</a></li></ul></div>
-      <div><h2 class="footer__h">Legal</h2><ul><li><a href="/legal/">All documents</a></li><li><a href="/privacy/navcalc/">Privacy · NavCalc</a></li><li><a href="/privacy/pilotiq/">Privacy · Pilotiq</a></li><li><a href="/terms/pilotiq/">Terms · Pilotiq</a></li></ul></div>
+      <div><h2 class="footer__h">Legal</h2><ul><li><a href="/legal/">All documents</a></li><li><a href="/privacy/navcalc/">Privacy · NavCalc</a></li><li><a href="/privacy/pilotiq/">Privacy · Pilotiq</a></li><li><a href="/terms/pilotiq/">Terms · Pilotiq</a></li><li><a href="/privacy/flightlines/">Privacy · Flightlines</a></li><li><a href="/terms/flightlines/">Terms · Flightlines</a></li></ul></div>
     </div>
     <div class="footer__big" aria-hidden="true">Antonchik</div>
     <div class="footer__bottom">
@@ -323,7 +353,9 @@ def page_index():
     for i, k in enumerate(ORDER):
         a = APPS[k]
         feats = "".join(f'<li><span class="n">{j+1:02d}</span><span><b>{t}</b>{d}</span></li>' for j,(t,d) in enumerate(a["features"][:4]))
-        st = stores_html(a) or f'<div class="meta-row" style="margin:0"><span class="tag"><i></i>Available on {a["platforms"]}</span></div>'
+        soon = a.get("status") == "soon"
+        st = stores_html(a) or (f'<div class="meta-row" style="margin:0"><span class="tag"><i></i>Coming soon · {a["platforms"].replace(" · ", " and ")}</span></div>' if soon else f'<div class="meta-row" style="margin:0"><span class="tag"><i></i>Available on {a["platforms"]}</span></div>')
+        demo = DEMOS.get(k, "")
         s += f'''      <article class="card app app--hero {a["tint"]} reveal">
         <div style="display:flex;flex-direction:column;gap:22px">
           <div class="app__top"><div class="app-icon">{I[k]}</div><div><div class="app__name">{a["name"]}</div><div class="tags"><span class="tag"><i></i>{a["category"].replace("&","&amp;")}</span><span class="tag">{a["platforms"]}</span></div></div></div>
@@ -331,7 +363,7 @@ def page_index():
           {st}
           <div class="app__links">{chips(a)}</div>
         </div>
-        <div class="app__demo">{DEMOS[k]}<ul class="feature-list nojs-only">{feats}</ul></div>
+        <div class="app__demo">{demo}<ul class="feature-list{" nojs-only" if demo else ""}">{feats}</ul></div>
       </article>
 '''
     s += '''    </div>
@@ -419,11 +451,20 @@ def source_date(src):
     months = ["January","February","March","April","May","June","July","August","September","October","November","December"]
     return f"{int(d)} {month[:3]} {y}", f"{y}-{months.index(month)+1:02d}-{int(d):02d}"
 
+def hand_date(rel):
+    """'Last updated' date of a page that is edited by hand in the repository, not generated here."""
+    raw = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+    d, month, y = re.search(r"Last updated (\d{1,2}) (\w+) (\d{4})", raw).groups()
+    months = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+    return f"{int(d)} {month[:3]} {y}", f"{y}-{months.index(month)+1:02d}-{int(d):02d}"
+
 NAVCALC_POLICY = "content/navcalc-privacy.html"
 DOCS = [
   ("Privacy Policy","NavCalc","/privacy/navcalc/",*source_date(NAVCALC_POLICY)),
   ("Privacy Policy","Pilotiq","/privacy/pilotiq/","29 Nov 2026","2026-11-29"),
   ("Terms of Service","Pilotiq","/terms/pilotiq/","19 Dec 2026","2026-12-19"),
+  ("Privacy Policy","Flightlines","/privacy/flightlines/",*hand_date("privacy/flightlines/index.html")),
+  ("Terms of Service","Flightlines","/terms/flightlines/","22 Dec 2026","2026-12-22"),
 ]
 def docs_table():
     out = '<div class="docs reveal">'
@@ -476,12 +517,36 @@ def page_app(k):
     a = APPS[k]
     s = head(f'{a["name"]} — {a["tagline"]}', a["short"], a["page"], a["tint"])
     feats = "".join(f'<article class="card feature reveal" data-d="{i%3}"><span class="n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(a["features"]))
-    stores = stores_html(a) or f'<div class="meta-row"><span class="tag"><i></i>Available on {a["platforms"]}</span></div>'
+    soon = soon_row = a.get("status") == "soon"
+    stores = stores_html(a) or (f'<div class="meta-row"><span class="tag"><i></i>Coming soon · {a["platforms"].replace(" · ", " and ")}</span></div>' if soon else f'<div class="meta-row"><span class="tag"><i></i>Available on {a["platforms"]}</span></div>')
     legal_dd = " · ".join(f'<a href="{h}">{t}</a>' for t,h in a["legal"])
     cat = a["category"].replace("&","&amp;")
-    sw, sh = a["shot_size"]
-    shots = "".join(f'<figure class="phone phone--{a["shot_style"]}"><div class="phone__f"><img src="/assets/shots/{k}-{a.get("shot_tag","2026")}-{i+1}.webp" alt="{a["name"]} screenshot — {alt}" width="{sw}" height="{sh}" loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>' for i,(cap,alt) in enumerate(a["shots"]))
-    rate = "".join(f'<a class="btn{" btn--primary" if i == 0 else ""}" href="{h}" target="_blank" rel="noopener">{t}{" " + I["arrow"] if i == 0 else ""}</a>' for i,(t,h) in enumerate(a["review"]))
+    sw, sh = a.get("shot_size", (540, 960))
+    shots = "".join(f'<figure class="phone phone--{a["shot_style"]}"><div class="phone__f"><img src="/assets/shots/{k}-{a.get("shot_tag","2026")}-{i+1}.webp" alt="{a["name"]} screenshot — {alt}" width="{sw}" height="{sh}" loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>' for i,(cap,alt) in enumerate(a.get("shots", [])))
+    shots_section = f'''<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal"><span class="idx">01</span> / Inside the app</span>
+      <h2 class="reveal">Clear screens, <span class="serif">zero clutter.</span></h2>
+      <p class="lead reveal" data-d="1">Screenshots from the App Store listing of the current version.</p>
+    </div>
+  </div>
+  <div class="shots reveal" tabindex="0" role="region" aria-label="{a["name"]} screenshots">{shots}</div>
+</section>
+
+''' if shots else ""
+    n_feat, n_sup = ("02", "03") if shots else ("01", "02")
+    rate = "".join(f'<a class="btn{" btn--primary" if i == 0 else ""}" href="{h}" target="_blank" rel="noopener">{t}{" " + I["arrow"] if i == 0 else ""}</a>' for i,(t,h) in enumerate(a.get("review", [])))
+    if soon:
+        band = f'''<span class="eyebrow"><span class="dot"></span>Coming soon</span>
+    <h2>Made by a pilot who builds <span class="serif grad">aviation apps.</span></h2>
+    <p class="lead">{a["name"]} is in final testing. It comes from the developer of NavCalc and Pilotiq. Questions, ideas or want to test it early? Write to me.</p>
+    <div class="hero__cta"><a class="btn btn--primary" href="mailto:{a["email"]}?subject={a["name"]}">{I["mail"]} Write to me</a><a class="btn" href="/#apps">Other apps</a></div>'''
+    else:
+        band = f'''<span class="eyebrow"><span class="dot"></span>Enjoying {a["name"]}?</span>
+    <h2>A short review helps <span class="serif grad">more than you think.</span></h2>
+    <p class="lead">Ratings in {a["store_names"]} help other people discover the app — and keep an independent developer going.</p>
+    <div class="hero__cta">{rate}<a class="btn" href="{KOFI}" target="_blank" rel="noopener">Support my work</a></div>'''
     s += f'''<section class="page-hero">
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
@@ -497,7 +562,7 @@ def page_app(k):
       <div class="card spec rise" data-d="4">
         <dl>
           <dt>Category</dt><dd>{cat}</dd>
-          <dt>Platforms</dt><dd>{a["platforms"]}</dd>
+          <dt>Platforms</dt><dd>{a["platforms"]}</dd>{'<dt>Status</dt><dd>Coming soon</dd>' if soon_row else ''}
           <dt>Developer</dt><dd>Anton Antonchik</dd>
           <dt>Support</dt><dd><a href="mailto:{a["email"]}">{a["email"]}</a></dd>
           <dt>Legal</dt><dd>{legal_dd}</dd>
@@ -507,21 +572,10 @@ def page_app(k):
   </div>
 </section>
 
-<section class="section">
+{shots_section}<section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow reveal"><span class="idx">01</span> / Inside the app</span>
-      <h2 class="reveal">Clear screens, <span class="serif">zero clutter.</span></h2>
-      <p class="lead reveal" data-d="1">Screenshots from the App Store listing of the current version.</p>
-    </div>
-  </div>
-  <div class="shots reveal" tabindex="0" role="region" aria-label="{a["name"]} screenshots">{shots}</div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow reveal"><span class="idx">02</span> / Features</span>
+      <span class="eyebrow reveal"><span class="idx">{n_feat}</span> / Features</span>
       <h2 class="reveal">Everything you need. <span class="serif">Nothing you don’t.</span></h2>
     </div>
     <div class="features">{feats}</div>
@@ -531,7 +585,7 @@ def page_app(k):
 <section class="section" id="support">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow reveal"><span class="idx">03</span> / Support</span>
+      <span class="eyebrow reveal"><span class="idx">{n_sup}</span> / Support</span>
       <h2 class="reveal">Need a hand with <span class="serif">{a["name"]}?</span></h2>
       <p class="lead reveal" data-d="1">Write to the support inbox below — include your device, OS and app version if you are reporting a problem.</p>
     </div>
@@ -556,10 +610,7 @@ def page_app(k):
 <section class="wrap">
   <div class="card band {a["tint"]} reveal">
     <div class="grid-lines" aria-hidden="true"></div><div class="band__glow" aria-hidden="true"></div>
-    <span class="eyebrow"><span class="dot"></span>Enjoying {a["name"]}?</span>
-    <h2>A short review helps <span class="serif grad">more than you think.</span></h2>
-    <p class="lead">Ratings in {a["store_names"]} help other people discover the app — and keep an independent developer going.</p>
-    <div class="hero__cta">{rate}<a class="btn" href="{KOFI}" target="_blank" rel="noopener">Support my work</a></div>
+    {band}
   </div>
 </section>
 '''
@@ -690,6 +741,27 @@ def terms_pilotiq():
     intro = "<strong>In short:</strong> Pilotiq is an independent study aid, not affiliated with ULC or EASA. Premium is available as a 1-month or 3-month auto-renewing subscription, or as a one-time Lifetime purchase. Subscriptions are managed — and cancelled — in your App Store or Google Play account."
     legal_page("/terms/pilotiq/", "Terms of Service", "Pilotiq", sections, intro, "t-pilotiq", updated="19 December 2026")
 
+def terms_flightlines():
+    e = APPS["flightlines"]["email"]
+    sections = [
+      ("Agreement", "<p>This Terms of Service Agreement (“Agreement”) is between you (“User” or “you”) and <strong>Anton Antonchik</strong>, the developer of the Flightlines Air Traffic Puzzle mobile game (“Flightlines”, “we”, “our” or “us”; the “Game”) for iOS and Android. By downloading or using the Game, you agree to be bound by this Agreement. If you do not agree, do not use the Game.</p><p>If you obtained the Game from the Apple App Store, this Agreement supplements Apple’s <a href=\"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\" target=\"_blank\" rel=\"noopener\">Licensed Application End User License Agreement</a>.</p>"),
+      ("Use of the Game", "<p>We grant you a limited, non-exclusive, non-transferable, revocable licence to use the Game for your personal, non-commercial entertainment. You may not modify, copy, distribute, reverse engineer, create derivative works from, transfer or sell the Game or any part of it.</p>"),
+      ("A puzzle game, not training", "<p>Flightlines is a puzzle game made for entertainment. It is not air traffic control training and must not be used for real flight, flight planning or air traffic control operations. The radio calls are stylised, and the airport layouts are simplified and based on OurAirports data.</p>"),
+      ("Advertising", "<p>The Game is free and shows advertising through Google AdMob. Rewarded videos are shown only when you choose to watch one, for an extra booster, an extra attempt or a double daily reward. Ads between levels are shown after a cleared level. The content of ads is provided by third parties and we do not control it. How advertising uses your data, and how to change your consent, is described in the <a href=\"/privacy/flightlines/\">Privacy Policy</a>.</p>"),
+      ("Remove ads purchase", "<p>The Game offers one in-app purchase, “Remove ads”. It is a one-time purchase that does not renew and is not a subscription. It removes the ads between levels and adds 10 hints. Rewarded ads remain available if you choose to watch them.</p><p>The price is shown in the store before you buy and may vary by country. Payment is charged to your Apple ID or Google account at confirmation of purchase. If you reinstall the Game or change your device, use “Restore purchases” in Settings while signed in to the store account used for the purchase.</p>"),
+      ("Refunds", "<p>Payments are processed by Apple or Google, and refunds are governed by their policies. You can request a refund at <a href=\"https://reportaproblem.apple.com\" target=\"_blank\" rel=\"noopener\">reportaproblem.apple.com</a> or via your Google Play order history.</p>"),
+      ("Privacy", "<p>Your use of the Game is also governed by the <a href=\"/privacy/flightlines/\">Flightlines Privacy Policy</a>, which is incorporated into this Agreement by reference.</p>"),
+      ("Intellectual property", "<p>The Game, its design, levels, sounds and other original content, and all related intellectual property rights, are owned by us or our licensors. Airport data is derived from OurAirports. You may not use any trademarks, logos or other proprietary designations without our prior written consent.</p>"),
+      ("Disclaimer of warranties", "<p>The Game is provided “as is” and “as available”, without warranties of any kind, whether express or implied. We do not warrant that the Game will be error-free or uninterrupted, or that defects will be corrected.</p>"),
+      ("Limitation of liability", "<p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, punitive or consequential damages arising out of or in connection with this Agreement or the use of the Game, even if advised of the possibility of such damages. Nothing in this Agreement limits liability that cannot be limited under applicable consumer law.</p>"),
+      ("Governing law", "<p>This Agreement is governed by the laws of the Republic of Poland, without regard to conflict-of-law principles. If you are a consumer, you also benefit from any mandatory provisions of the law of your country of residence.</p>"),
+      ("Changes and termination", "<p>We may modify this Agreement at any time; material changes will be announced in the Game or on this page, and continued use after the changes take effect constitutes acceptance. We may suspend or terminate your access to the Game if you breach this Agreement.</p>"),
+      ("Entire agreement", "<p>This Agreement, together with the Privacy Policy and the applicable store terms, constitutes the entire agreement between you and us regarding the Game and supersedes all prior communications and proposals.</p>"),
+      ("Contact", f"<p>Questions about these terms: <a href=\"mailto:{e}\">{e}</a>.</p>"),
+    ]
+    intro = "<strong>In short:</strong> Flightlines is a free puzzle game with ads. One optional purchase, “Remove ads”, is paid once and never renews. The game is not air traffic control training."
+    legal_page("/terms/flightlines/", "Terms of Service", "Flightlines", sections, intro, "t-flightlines", updated="22 December 2026")
+
 def redirect(path, to):
     write(path, f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body style="background:#f6f7fb;color:#0b1533;font-family:system-ui;padding:40px"><a href="{to}" style="color:#0a3492">Continue to {to}</a></body></html>\n')
 
@@ -714,12 +786,13 @@ for k in ORDER: page_app(k)
 legal_from_file("/privacy/navcalc/", NAVCALC_POLICY, "NavCalc", "t-navcalc")
 privacy_pilotiq()
 terms_pilotiq()
+terms_flightlines()
 redirect("/pilotiq_tos/", "/terms/pilotiq/")
 page_404()
 
 DOC_DATES = {h: iso for _,_,h,_,iso in DOCS}
 DOC_DATES["/legal/"] = max(DOC_DATES.values())
-urls = ["/","/support/","/legal/"] + [APPS[k]["page"] for k in ORDER] + ["/privacy/navcalc/","/privacy/pilotiq/","/terms/pilotiq/"]
+urls = ["/","/support/","/legal/"] + [APPS[k]["page"] for k in ORDER] + ["/privacy/navcalc/","/privacy/pilotiq/","/terms/pilotiq/","/privacy/flightlines/","/terms/flightlines/"]
 with open(os.path.join(ROOT,"sitemap.xml"),"w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DOC_DATES.get(u, SITE_LASTMOD)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 with open(os.path.join(ROOT,"robots.txt"),"w") as f:
