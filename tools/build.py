@@ -104,16 +104,19 @@ APPS = {
    legal=[("Terms of Service","/terms/pilotiq/"),("Privacy Policy","/privacy/pilotiq/")],
  ),
  "flightlines": dict(
-   name="Airknot", slug="flightlines", page="/airknot_support/", tint="t-flightlines", status="soon",
+   name="Airknot", slug="flightlines", page="/airknot_support/", tint="t-flightlines",
+   store_note="App Store: coming soon", status_row="Google Play · App Store coming soon",
+   review=[("Rate on Google Play","https://play.google.com/store/apps/details?id=com.antonchik.flightlines")],
+   store_names="Google Play",
    fullname="Airknot: Air Traffic Puzzle",
    tagline="Tap a plane, watch it fly. Clear the sky without a single collision.",
    short="A calm, clever puzzle about planes and their contrails. Tap a plane and it flies straight ahead; it can only leave if nothing is in its way. Find the right order and clear every plane. Free, with one optional purchase that removes ads.",
    category="Games · Puzzle", email="airknot@antonchik.com",
    platforms="iOS · Android",
-   stores=[],
+   stores=[("play","Get it on","Google Play","https://play.google.com/store/apps/details?id=com.antonchik.flightlines")],
    features=[
      ("Tap a plane, watch it fly","A plane flies straight ahead and can only leave if nothing is in its way up to the edge of the sky. Its white contrail follows like a snake."),
-     ("200 levels","From a few planes to a sky of a hundred."),
+     ("500 levels","From a few planes to a sky of a hundred."),
      ("Every board is solvable","No luck, only order: find the right sequence and clear every plane without a collision."),
      ("Storms, fuel and more","Storms, fuel, fog, restricted airspace and medevac flights keep the puzzles fresh."),
      ("Daily puzzle","A new puzzle every day on the runway layout of a real airport, with one fact about it."),
@@ -333,7 +336,7 @@ def page_index():
       {instrument()}
     </div>
     <div class="stats reveal">
-      <div class="stat"><div class="stat__v">2</div><div class="stat__l">Mobile apps</div></div>
+      <div class="stat"><div class="stat__v">{len(ORDER)}</div><div class="stat__l">Mobile apps</div></div>
       <div class="stat"><div class="stat__v">2</div><div class="stat__l">Packages on pub.dev</div></div>
       <div class="stat"><div class="stat__v">4</div><div class="stat__l">Exams in Pilotiq</div></div>
       <div class="stat"><div class="stat__v">1:1</div><div class="stat__l">Personal support</div></div>
@@ -355,6 +358,8 @@ def page_index():
         feats = "".join(f'<li><span class="n">{j+1:02d}</span><span><b>{t}</b>{d}</span></li>' for j,(t,d) in enumerate(a["features"][:4]))
         soon = a.get("status") == "soon"
         st = stores_html(a) or (f'<div class="meta-row" style="margin:0"><span class="tag"><i></i>Coming soon · {a["platforms"].replace(" · ", " and ")}</span></div>' if soon else f'<div class="meta-row" style="margin:0"><span class="tag"><i></i>Available on {a["platforms"]}</span></div>')
+        if a.get("store_note"):
+            st += f'<div class="meta-row" style="margin:0"><span class="tag"><i></i>{a["store_note"]}</span></div>'
         demo = DEMOS.get(k, "")
         s += f'''      <article class="card app app--hero {a["tint"]} reveal">
         <div style="display:flex;flex-direction:column;gap:22px">
@@ -519,6 +524,8 @@ def page_app(k):
     feats = "".join(f'<article class="card feature reveal" data-d="{i%3}"><span class="n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(a["features"]))
     soon = soon_row = a.get("status") == "soon"
     stores = stores_html(a) or (f'<div class="meta-row"><span class="tag"><i></i>Coming soon · {a["platforms"].replace(" · ", " and ")}</span></div>' if soon else f'<div class="meta-row"><span class="tag"><i></i>Available on {a["platforms"]}</span></div>')
+    if a.get("store_note"):
+        stores += f'<div class="meta-row" style="margin-top:12px"><span class="tag"><i></i>{a["store_note"]}</span></div>'
     legal_dd = " · ".join(f'<a href="{h}">{t}</a>' for t,h in a["legal"])
     cat = a["category"].replace("&","&amp;")
     sw, sh = a.get("shot_size", (540, 960))
@@ -562,7 +569,7 @@ def page_app(k):
       <div class="card spec rise" data-d="4">
         <dl>
           <dt>Category</dt><dd>{cat}</dd>
-          <dt>Platforms</dt><dd>{a["platforms"]}</dd>{'<dt>Status</dt><dd>Coming soon</dd>' if soon_row else ''}
+          <dt>Platforms</dt><dd>{a["platforms"]}</dd>{'<dt>Status</dt><dd>Coming soon</dd>' if soon_row else ('<dt>Available on</dt><dd>' + a["status_row"] + '</dd>' if a.get("status_row") else '')}
           <dt>Developer</dt><dd>Anton Antonchik</dd>
           <dt>Support</dt><dd><a href="mailto:{a["email"]}">{a["email"]}</a></dd>
           <dt>Legal</dt><dd>{legal_dd}</dd>
