@@ -467,10 +467,10 @@ def hand_date(rel):
 NAVCALC_POLICY = "content/navcalc-privacy.html"
 DOCS = [
   ("Privacy Policy","NavCalc","/privacy/navcalc/",*source_date(NAVCALC_POLICY)),
-  ("Privacy Policy","Pilotiq","/privacy/pilotiq/","29 Nov 2026","2026-11-29"),
-  ("Terms of Service","Pilotiq","/terms/pilotiq/","19 Dec 2026","2026-12-19"),
+  ("Privacy Policy","Pilotiq","/privacy/pilotiq/","25 Dec 2026","2026-12-25"),
+  ("Terms of Service","Pilotiq","/terms/pilotiq/","25 Dec 2026","2026-12-25"),
   ("Privacy Policy","Airknot","/privacy/airknot/",*hand_date("privacy/airknot/index.html")),
-  ("Terms of Service","Airknot","/terms/airknot/","22 Dec 2026","2026-12-22"),
+  ("Terms of Service","Airknot","/terms/airknot/","25 Dec 2026","2026-12-25"),
 ]
 def docs_table():
     out = '<div class="docs reveal">'
@@ -707,14 +707,14 @@ def privacy_pilotiq():
     ]
     rows = "".join(f"<tr><td><strong>{t}</strong></td><td>{p}</td><td>{l}</td></tr>" for t,p,l in third)
     sections = [
-      ("Who we are", f"<p>{n} (the “App”) is developed and published by <strong>Anton Antonchik</strong>, an independent developer (“I”, “we”, “us”). I am the controller of any personal data processed in connection with the App. You can reach me at any time at <a href=\"mailto:{e}\">{e}</a>.</p>"),
+      ("Who we are", f"<p>{n} (the “App”) is developed and published by <strong>Anton Antonchik</strong>, an independent developer based in Switzerland (“I”, “we”, “us”). I am the controller of any personal data processed in connection with the App. You can reach me at any time at <a href=\"mailto:{e}\">{e}</a>.</p>"),
       ("Summary", "<ul><li>The App does <strong>not</strong> require an account and does not ask for your name, email address or phone number.</li><li>Your study progress and settings are stored <strong>only on your device</strong>.</li><li>Purchases are paid through the App Store or Google Play and checked through RevenueCat. I never receive your payment card details.</li><li>From version 2.0 the App contains <strong>no advertising and no analytics</strong>.</li><li>I do <strong>not</strong> sell your personal data.</li></ul>"),
       ("Information we process", "<h3>Data stored on your device</h3><p>Your study progress, settings and other content you create in the App are stored locally on your device and are not transmitted to me.</p><h3>Versions before 2.0</h3><p>Versions of the App before 2.0 may have collected anonymous diagnostic information through Google Firebase (Analytics, Crashlytics): device model, operating system version, app version, crash logs and general usage events. This information does not identify you personally. From version 2.0 the App contains no analytics, no crash reporting and no advertising.</p><h3>Support correspondence</h3><p>If you email me, I receive your email address and the contents of your message. I use them only to answer you.</p>"),
       ("In-app purchases", f"<p>We use RevenueCat (RevenueCat, Inc.) to handle purchases. It processes your purchase history and an anonymous user identifier to check whether your Premium plan is active. We do not sell this data or use it for advertising. Your study progress is stored only on your device. To request deletion of your data, write to <a href=\"mailto:{e}\">{e}</a>.</p><p>To talk to the stores, RevenueCat also receives technical details: the app version, the operating system and its version, the device’s language, your IP address and the country of your store account. The payment itself is handled by the App Store or Google Play under their own privacy policies.</p>"),
       ("How and why we use data", "<ul><li>To provide the App and its features (performance of a contract).</li><li>To unlock and restore the Premium plan you have purchased (performance of a contract).</li><li>To reply to your support requests (legitimate interest).</li><li>In versions before 2.0: to diagnose crashes and improve the App (legitimate interest).</li></ul>"),
       ("Third-party services", f"<p>The App relies on the following providers, each acting under its own privacy policy.</p><div class=\"table-scroll\"><table><thead><tr><th>Service</th><th>Purpose</th><th>Policy</th></tr></thead><tbody>{rows}</tbody></table></div>"),
       ("Data retention", "<p>Data stored on your device remains there until you delete it or uninstall the App. Purchase data held by RevenueCat is kept until you ask for its deletion or it is no longer needed to provide the Premium plan. Diagnostic data from versions before 2.0 is retained by Firebase for the periods set out in its policy (typically up to 90 days for crash reports). Support emails are kept for as long as needed to resolve your request and then deleted.</p>"),
-      ("Your rights", f"<p>Depending on where you live (including under the EU/UK GDPR and the CCPA), you may have the right to access, correct, delete or export your personal data, to object to or restrict processing, and to withdraw consent at any time. To exercise these rights, email <a href=\"mailto:{e}\">{e}</a>. You also have the right to lodge a complaint with your local data protection authority.</p>"),
+      ("Your rights", f"<p>Depending on where you live (including under the Swiss Federal Act on Data Protection (FADP), the EU/UK GDPR and the CCPA), you may have the right to access, correct, delete or export your personal data, to object to or restrict processing, and to withdraw consent at any time. To exercise these rights, email <a href=\"mailto:{e}\">{e}</a>. You also have the right to lodge a complaint with your local data protection authority; in Switzerland this is the Federal Data Protection and Information Commissioner (FDPIC).</p>"),
       ("Deleting your data", f"<ul><li><strong>In-app data:</strong> uninstall the App — all locally stored data, including your study progress, is removed.</li><li><strong>Purchase data:</strong> write to <a href=\"mailto:{e}?subject=Data%20deletion\">{e}</a> to have the data held by RevenueCat deleted. The purchase itself stays with your store account and can be restored.</li><li><strong>Support emails:</strong> write to <a href=\"mailto:{e}?subject=Data%20deletion\">{e}</a> with the subject “Data deletion”. Your correspondence will be deleted within 30 days.</li></ul>"),
       ("Children", "<p>The App is not directed to children under 13 (or the equivalent minimum age in your country), and I do not knowingly collect personal data from children. If you believe a child has provided personal data, please get in touch and it will be deleted.</p>"),
       ("Security", "<p>I use reasonable technical and organisational measures to protect information. Data handled by third-party providers is protected by their own security programmes. No method of transmission or storage is completely secure, however.</p>"),
@@ -723,7 +723,7 @@ def privacy_pilotiq():
       ("Contact", f"<p>Questions about this policy or your data: <a href=\"mailto:{e}\">{e}</a>.<br>Developer: Anton Antonchik · <a href=\"{SITE}\">{SITE.replace('https://','')}</a></p>"),
     ]
     intro = f"<strong>In short:</strong> {n} works without an account and keeps your study progress on your device. Purchases are checked through RevenueCat. From version 2.0 there is no advertising and no analytics. This page explains the details."
-    legal_page("/privacy/pilotiq/", "Privacy Policy", n, sections, intro, a["tint"], updated="29 November 2026")
+    legal_page("/privacy/pilotiq/", "Privacy Policy", n, sections, intro, a["tint"], updated="25 December 2026")
 
 def terms_pilotiq():
     e = APPS["pilotiq"]["email"]
@@ -741,13 +741,13 @@ def terms_pilotiq():
       ("Intellectual property", "<p>The App, its design, explanations, study notes and other original content, and all related intellectual property rights, are owned by us or our licensors. The sample examination questions published by ULC remain subject to the rights of their publisher. You may not use any trademarks, logos or other proprietary designations without our prior written consent.</p>"),
       ("Disclaimer of warranties", "<p>The App is provided “as is” and “as available”, without warranties of any kind, whether express or implied. We do not warrant that the App or its content will be error-free, complete or uninterrupted, or that defects will be corrected.</p>"),
       ("Limitation of liability", "<p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, punitive or consequential damages arising out of or in connection with this Agreement or the use of the App, even if advised of the possibility of such damages. Nothing in this Agreement limits liability that cannot be limited under applicable consumer law.</p>"),
-      ("Governing law", "<p>This Agreement is governed by the laws of the Republic of Poland, without regard to conflict-of-law principles. If you are a consumer, you also benefit from any mandatory provisions of the law of your country of residence.</p>"),
+      ("Governing law", "<p>This Agreement is governed by the substantive laws of Switzerland, without regard to conflict-of-law principles. If you are a consumer, you also benefit from any mandatory provisions of the law of your country of residence.</p>"),
       ("Changes and termination", "<p>We may modify this Agreement at any time; material changes will be announced in the App or on this page, and continued use after the changes take effect constitutes acceptance. We may suspend or terminate your access to the App if you breach this Agreement.</p>"),
       ("Entire agreement", "<p>This Agreement, together with the Privacy Policy and the applicable store terms, constitutes the entire agreement between you and us regarding the App and supersedes all prior communications and proposals.</p>"),
       ("Contact", f"<p>Questions about these terms: <a href=\"mailto:{e}\">{e}</a>.</p>"),
     ]
     intro = "<strong>In short:</strong> Pilotiq is an independent study aid, not affiliated with ULC or EASA. Premium is available as a 1-month or 3-month auto-renewing subscription, or as a one-time Lifetime purchase. Subscriptions are managed — and cancelled — in your App Store or Google Play account."
-    legal_page("/terms/pilotiq/", "Terms of Service", "Pilotiq", sections, intro, "t-pilotiq", updated="19 December 2026")
+    legal_page("/terms/pilotiq/", "Terms of Service", "Pilotiq", sections, intro, "t-pilotiq", updated="25 December 2026")
 
 def terms_flightlines():
     e = APPS["flightlines"]["email"]
@@ -762,13 +762,13 @@ def terms_flightlines():
       ("Intellectual property", "<p>The Game, its design, levels, sounds and other original content, and all related intellectual property rights, are owned by us or our licensors. Airport data is derived from OurAirports. You may not use any trademarks, logos or other proprietary designations without our prior written consent.</p>"),
       ("Disclaimer of warranties", "<p>The Game is provided “as is” and “as available”, without warranties of any kind, whether express or implied. We do not warrant that the Game will be error-free or uninterrupted, or that defects will be corrected.</p>"),
       ("Limitation of liability", "<p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, punitive or consequential damages arising out of or in connection with this Agreement or the use of the Game, even if advised of the possibility of such damages. Nothing in this Agreement limits liability that cannot be limited under applicable consumer law.</p>"),
-      ("Governing law", "<p>This Agreement is governed by the laws of the Republic of Poland, without regard to conflict-of-law principles. If you are a consumer, you also benefit from any mandatory provisions of the law of your country of residence.</p>"),
+      ("Governing law", "<p>This Agreement is governed by the substantive laws of Switzerland, without regard to conflict-of-law principles. If you are a consumer, you also benefit from any mandatory provisions of the law of your country of residence.</p>"),
       ("Changes and termination", "<p>We may modify this Agreement at any time; material changes will be announced in the Game or on this page, and continued use after the changes take effect constitutes acceptance. We may suspend or terminate your access to the Game if you breach this Agreement.</p>"),
       ("Entire agreement", "<p>This Agreement, together with the Privacy Policy and the applicable store terms, constitutes the entire agreement between you and us regarding the Game and supersedes all prior communications and proposals.</p>"),
       ("Contact", f"<p>Questions about these terms: <a href=\"mailto:{e}\">{e}</a>.</p>"),
     ]
     intro = "<strong>In short:</strong> Airknot is a free puzzle game with ads. One optional purchase, “Remove ads”, is paid once and never renews. The game is not air traffic control training."
-    legal_page("/terms/airknot/", "Terms of Service", "Airknot", sections, intro, "t-flightlines", updated="22 December 2026")
+    legal_page("/terms/airknot/", "Terms of Service", "Airknot", sections, intro, "t-flightlines", updated="25 December 2026")
 
 def redirect(path, to):
     write(path, f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body style="background:#f6f7fb;color:#0b1533;font-family:system-ui;padding:40px"><a href="{to}" style="color:#0a3492">Continue to {to}</a></body></html>\n')
