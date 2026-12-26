@@ -111,6 +111,8 @@ APPS = {
    fullname="Airknot: Air Traffic Puzzle",
    tagline="Tap a plane, watch it fly. Clear the sky without a single collision.",
    short="A calm, clever puzzle about planes and their contrails. Tap a plane and it flies straight ahead; it can only leave if nothing is in its way. Find the right order and clear every plane. Free, with one optional purchase that removes ads.",
+   shots=[("Untangle the skies","Level 25: planes and contrails on a calm sky, tap in the right order"),("Two looks","Level 47 in the green radar-scope look"),("1000 levels","Level 550: a hundred planes and more on one board"),("Airport of the day","The daily puzzle with the runways of a real airport under the board and a fact about it"),("Many shapes","Level 36: the board in the shape of a plane"),("Sky is clear","Level cleared with three stars and the chain bonus")],
+   shot_size=(540, 1170), shot_style="art", shot_tag="2026",
    category="Games · Puzzle", email="airknot@antonchik.com",
    platforms="iOS · Android",
    stores=[("apple","Download on the","App Store","https://apps.apple.com/app/id6850447491"),
