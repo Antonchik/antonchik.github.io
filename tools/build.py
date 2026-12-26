@@ -109,8 +109,10 @@ APPS = {
    review=[("Rate on the App Store","https://apps.apple.com/app/id6850447491?action=write-review"),("Rate on Google Play","https://play.google.com/store/apps/details?id=com.antonchik.flightlines")],
    store_names="the App Store and Google Play",
    fullname="Airknot: Air Traffic Puzzle",
-   tagline="Tap a plane, watch it fly. Clear the sky without a single collision.",
+   tagline="Untangle the skies.",
    short="A calm, clever puzzle about planes and their contrails. Tap a plane and it flies straight ahead; it can only leave if nothing is in its way. Find the right order and clear every plane. Free, with one optional purchase that removes ads.",
+   shots=[("Untangle the skies","Level 25: planes and contrails on a calm sky, tap in the right order"),("Two looks","Level 47 in the green radar-scope look"),("Airport of the day","The daily puzzle with the runways of a real airport under the board and a fact about it"),("Many shapes","Level 36: the board in the shape of a plane"),("Sky is clear","Level cleared with three stars and the chain bonus")],
+   shot_size=(540, 1170), shot_style="art", shot_tag="2026",
    category="Games · Puzzle", email="airknot@antonchik.com",
    platforms="iOS · Android",
    stores=[("apple","Download on the","App Store","https://apps.apple.com/app/id6850447491"),
@@ -120,10 +122,10 @@ APPS = {
      ("500 levels","From a few planes to a sky of a hundred."),
      ("Every board is solvable","No luck, only order: find the right sequence and clear every plane without a collision."),
      ("Storms, fuel and more","Storms, fuel, fog, restricted airspace and medevac flights keep the puzzles fresh."),
-     ("Daily puzzle","A new puzzle every day on the runway layout of a real airport, with one fact about it."),
+     ("Daily puzzle","A new puzzle every day. Each has a real airport of its own, whose runways show through under the board, and one fact about it."),
      ("Free flight and boosters","Endless new boards after the campaign. Boosters — hint, tow, radar and shield — help when you are stuck."),
      ("ATC radio","English ATC-style radio calls and optional airfield ambience."),
-     ("Calm by design","Light and dark design, gentle haptics, no timers, and it plays offline."),
+     ("Calm by design","Light and dark design, gentle haptics, and it plays offline."),
      ("Five languages","English, Russian, Polish, Spanish and French."),
    ],
    faq=[
@@ -278,7 +280,18 @@ def instrument():
   <p class="wt__hint js-only">Drag the <b>heading</b> marker or the tip of the <b>wind</b> arrow — the triangle is solved live.</p>
 </div>'''
 
+AKD = '''<div class="demo js-only akd" data-akd>
+          <div class="demo__bar"><span>Airknot</span><small>Level 1 · try it</small></div>
+          <div class="demo__body">
+            <div class="akd__top"><div class="akd__att" role="img"></div><div class="akd__left" aria-live="polite"></div></div>
+            <div class="akd__wrap"><div class="akd__board"></div><div class="akd__over" hidden></div></div>
+            <p class="akd__msg demo__note" aria-live="polite"></p>
+            <div class="akd__btns"><button type="button" class="akd__btn" data-akd-hint>Hint</button><button type="button" class="akd__btn" data-akd-restart>Restart</button></div>
+          </div>
+        </div>'''
+
 DEMOS = {
+ "flightlines": AKD,
  "navcalc": '''<div class="demo js-only" id="cv">
           <div class="demo__bar"><span>NavCalc</span><small>Converter · live preview</small></div>
           <div class="demo__body">
@@ -421,6 +434,7 @@ def page_index():
 </section>
 
 <script defer src="/assets/live.js"></script>
+<script defer src="/assets/airknot-demo.js"></script>
 <section class="wrap">
   <div class="card band reveal">
     <div class="grid-lines" aria-hidden="true"></div><div class="band__glow" aria-hidden="true"></div>
@@ -521,6 +535,7 @@ def page_legal():
 
 def page_app(k):
     a = APPS[k]
+    has_demo = k == "flightlines"
     s = head(f'{a["name"]} — {a["tagline"]}', a["short"], a["page"], a["tint"])
     feats = "".join(f'<article class="card feature reveal" data-d="{i%3}"><span class="n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(a["features"]))
     soon = soon_row = a.get("status") == "soon"
@@ -534,7 +549,7 @@ def page_app(k):
     shots_section = f'''<section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow reveal"><span class="idx">01</span> / Inside the app</span>
+      <span class="eyebrow reveal"><span class="idx">{"02" if has_demo else "01"}</span> / Inside the app</span>
       <h2 class="reveal">Clear screens, <span class="serif">zero clutter.</span></h2>
       <p class="lead reveal" data-d="1">Screenshots from the App Store listing of the current version.</p>
     </div>
@@ -543,7 +558,21 @@ def page_app(k):
 </section>
 
 ''' if shots else ""
-    n_feat, n_sup = ("02", "03") if shots else ("01", "02")
+    n0 = 1 + (1 if shots else 0) + (1 if has_demo else 0)
+    n_feat, n_sup = "%02d" % n0, "%02d" % (n0 + 1)
+    demo_section = f'''<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal"><span class="idx">01</span> / Try it</span>
+      <h2 class="reveal">Clear a tiny sky. <span class="serif">Tap a plane.</span></h2>
+      <p class="lead reveal" data-d="1">Ten planes and one rule: a plane can only leave if nothing is in its way. Find the right order, and watch your attempts.</p>
+    </div>
+    <div class="akd-stage reveal">{AKD}</div>
+  </div>
+</section>
+<script defer src="/assets/airknot-demo.js"></script>
+
+''' if has_demo else ""
     rate = "".join(f'<a class="btn{" btn--primary" if i == 0 else ""}" href="{h}" target="_blank" rel="noopener">{t}{" " + I["arrow"] if i == 0 else ""}</a>' for i,(t,h) in enumerate(a.get("review", [])))
     if soon:
         band = f'''<span class="eyebrow"><span class="dot"></span>Coming soon</span>
@@ -580,7 +609,7 @@ def page_app(k):
   </div>
 </section>
 
-{shots_section}<section class="section">
+{demo_section}{shots_section}<section class="section">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow reveal"><span class="idx">{n_feat}</span> / Features</span>
