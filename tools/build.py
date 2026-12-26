@@ -483,8 +483,8 @@ DOCS = [
   ("Privacy Policy","NavCalc","/privacy/navcalc/",*source_date(NAVCALC_POLICY)),
   ("Privacy Policy","Pilotiq","/privacy/pilotiq/","25 Dec 2026","2026-12-25"),
   ("Terms of Service","Pilotiq","/terms/pilotiq/","25 Dec 2026","2026-12-25"),
-  ("Privacy Policy","Airknot","/privacy/airknot/",*hand_date("privacy/airknot/index.html")),
-  ("Terms of Service","Airknot","/terms/airknot/","25 Dec 2026","2026-12-25"),
+  ("Privacy Policy","Airknot","/privacy/airknot/","26 Dec 2026","2026-12-26"),
+  ("Terms of Service","Airknot","/terms/airknot/","26 Dec 2026","2026-12-26"),
 ]
 def docs_table():
     out = '<div class="docs reveal">'
@@ -655,7 +655,7 @@ def page_app(k):
     write(a["page"], s)
 
 # ---------------------------------------------------------------- legal docs
-def legal_page(path, title, app, sections, intro, body_cls, updated=None):
+def legal_page(path, title, app, sections, intro, body_cls, updated=None, effective=None):
     toc = "".join(f'<li><a href="#s{i+1}">{t}</a></li>' for i,(t,_) in enumerate(sections))
     body = "".join(f'<h2 id="s{i+1}"><span class="n">{i+1:02d}</span>{t}</h2>{c}' for i,(t,c) in enumerate(sections))
     s = head(f"{title} — {app}", f"{title} for the {app} mobile application by Anton Antonchik.", path, body_cls)
@@ -665,11 +665,11 @@ def legal_page(path, title, app, sections, intro, body_cls, updated=None):
     <div class="crumbs rise"><a href="/">Home</a><span>/</span><a href="/legal/">Legal</a><span>/</span><span>{app}</span></div>
     <div style="margin-top:36px"><span class="eyebrow rise" data-d="1"><span class="dot"></span>{app}</span></div>
     <h1 class="rise" data-d="1" style="font-size:clamp(44px,7vw,92px);letter-spacing:-.05em;margin:22px 0 0">{title}</h1>
-    <div class="meta-row rise" data-d="2"><span class="tag">Effective {UPDATED}</span><span class="tag">Last updated {updated or UPDATED}</span></div>
+    <div class="meta-row rise" data-d="2"><span class="tag">Effective {effective or UPDATED}</span><span class="tag">Last updated {updated or UPDATED}</span></div>
     <div class="doc-layout">
       <aside class="toc"><details open><summary>Contents</summary><ol>{toc}</ol></details></aside>
       <article class="prose">
-        <div class="callout">{intro}</div>
+        {f'<div class="callout">{intro}</div>' if intro else ""}
         {body}
       </article>
     </div>
@@ -778,6 +778,25 @@ def terms_pilotiq():
     intro = "<strong>In short:</strong> Pilotiq is an independent study aid, not affiliated with ULC or EASA. Premium is available as a 1-month or 3-month auto-renewing subscription, or as a one-time Lifetime purchase. Subscriptions are managed — and cancelled — in your App Store or Google Play account."
     legal_page("/terms/pilotiq/", "Terms of Service", "Pilotiq", sections, intro, "t-pilotiq", updated="25 December 2026")
 
+AIRKNOT_11_DATE = "26 December 2026"   # replace with the real date on the day the 1.1 documents go live
+
+def privacy_airknot():
+    e = APPS["flightlines"]["email"]
+    intro = "Airknot (“the game”) is made by Anton Antonchik, an independent developer based in Switzerland (“we”), who is responsible for the data described here. This policy explains what data the game handles."
+    sections = [
+      ("What stays on your device", "<p>Your progress, stars, medals, boosters, settings and daily streak are stored on your device. We do not receive this data, except what you choose to send us as described below.</p>"),
+      ("Your own cloud", "<p>On iPhone and iPad a copy of your progress is kept in your own iCloud, if you are signed in to it, so that it reaches your other devices and survives a new installation. On Android the system’s own backup may keep a copy in your Google account. Only you, and Apple or Google as the keeper of your account, have access to these copies; we do not. You can turn this off or delete the copy in the settings of your device. Without a copy, deleting the game deletes your progress.</p><p>On iPhone and iPad, Game Center is off until you open it from the medals. Then your medals, the number of levels cleared, your longest chain and your time on the daily puzzle go to Apple under your player name there, and others can see them in the tables. We keep no copy. You can leave or hide yourself in the settings of Game Center.</p>"),
+      ("Your opinion of a level", "<p>After the daily puzzle, and after levels from 21 on, you may tap one of three faces to say how you liked it. Only then does the game send us your answer together with the number of the level (or the date of the daily puzzle), how many times you started it, the time you took and the version of the game; our server adds the time it arrived. Without a network the answer waits on your device and is sent later. It holds no name, account or device identifier, and we cannot tell whose it is. As with any connection, your IP address reaches the server (Google Cloud, in Belgium); we do not store it. We keep the answers for up to three years and use them only to make better levels. If you tap nothing, nothing is sent.</p>"),
+      ("Advertising", "<p>The game shows ads through Google AdMob. Buying No ads removes the full-screen ads between levels; ads you choose to watch for a reward stay. To show and measure ads, Google may collect and process: device identifiers (on iOS the IDFA, only if you allow it; on Android the advertising ID, which you can delete in the settings of your device), IP address, approximate location derived from it, device and app information, and ad interactions. In the EEA, the UK and Switzerland you are asked for consent first, and you can change your choice at any time in Settings → Privacy choices. On iOS the game asks for permission to track; if you decline, ads are not personalised.</p><p>Google’s policy: <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">https://policies.google.com/technologies/ads</a></p>"),
+      ("Purchases", "<p>In-app purchases are processed by Apple or Google. We receive no payment details.</p>"),
+      ("Children", "<p>The game is not directed at children under 13. Ads are requested as general-audience content.</p>"),
+      ("Links", "<p>Settings links to our other apps in the App Store or Google Play. Those stores have their own policies.</p>"),
+      ("Contact", f"<p><a href=\"mailto:{e}\">{e}</a></p><p>“Report a problem” in Settings opens an email to this address in your own mail app. It contains the version of the game, the system of your phone and a short technical log. You see all of it, can delete any part, and nothing is sent unless you send the email.</p>"),
+      ("Your rights", f"<p>The Swiss Federal Act on Data Protection (FADP) applies, and the GDPR if you are in the European Economic Area. You can ask us what data we hold about you, and have it corrected or deleted: write to <a href=\"mailto:{e}\">{e}</a>. The only data we hold about you are the emails you send us; the answers about levels cannot be traced to anyone, so we cannot find yours. For the data Google, Apple or your cloud keep, use the settings named above or write to them.</p><p>You can also complain to a data protection authority: in Switzerland the Federal Data Protection and Information Commissioner (FDPIC), <a href=\"https://www.edoeb.admin.ch/en\" target=\"_blank\" rel=\"noopener\">https://www.edoeb.admin.ch/en</a>, elsewhere the one of your country.</p>"),
+      ("Changes", "<p>If this policy changes, the new version will be published at this address with a new date.</p>"),
+    ]
+    legal_page("/privacy/airknot/", "Privacy Policy", "Airknot", sections, intro, "t-flightlines", updated=AIRKNOT_11_DATE, effective=AIRKNOT_11_DATE)
+
 def terms_flightlines():
     e = APPS["flightlines"]["email"]
     sections = [
@@ -785,7 +804,7 @@ def terms_flightlines():
       ("Use of the Game", "<p>We grant you a limited, non-exclusive, non-transferable, revocable licence to use the Game for your personal, non-commercial entertainment. You may not modify, copy, distribute, reverse engineer, create derivative works from, transfer or sell the Game or any part of it.</p>"),
       ("A puzzle game, not training", "<p>Airknot is a puzzle game made for entertainment. It is not air traffic control training and must not be used for real flight, flight planning or air traffic control operations. The radio calls are stylised, and the airport layouts are simplified and based on OurAirports data.</p>"),
       ("Advertising", "<p>The Game is free and shows advertising through Google AdMob. Rewarded videos are shown only when you choose to watch one, for an extra booster, an extra attempt or a double daily reward. Ads between levels are shown after a cleared level. The content of ads is provided by third parties and we do not control it. How advertising uses your data, and how to change your consent, is described in the <a href=\"/privacy/airknot/\">Privacy Policy</a>.</p>"),
-      ("Remove ads purchase", "<p>The Game offers one in-app purchase, “Remove ads”. It is a one-time purchase that does not renew and is not a subscription. It removes the ads between levels and adds 10 hints. Rewarded ads remain available if you choose to watch them.</p><p>The price is shown in the store before you buy and may vary by country. Payment is charged to your Apple ID or Google account at confirmation of purchase. If you reinstall the Game or change your device, use “Restore purchases” in Settings while signed in to the store account used for the purchase.</p>"),
+      ("Purchases", "<p>All purchases in the Game are optional, and every level can be cleared without them. Each is a one-time payment; none is a subscription.</p><p>“No ads” (“Remove ads” in the Shop) removes the full-screen ads between levels, adds 10 hints and gives a fourth attempt on each level. Rewarded ads remain available if you choose to watch them. If you reinstall the Game or change your device, use “Restore purchases” in Settings while signed in to the store account used for the purchase.</p><p>“Flight bag”, “10 hints” and “5 spare attempts” are packs of boosters. They are used up as you play, have no money value and cannot be exchanged or transferred. They cannot be restored through the store: boosters you have not used are kept with your progress, on your device and in the copy your own cloud may hold.</p><p>The price is shown in the store before you buy and may vary by country. Payment is charged to your Apple Account or Google account at confirmation of purchase.</p>"),
       ("Refunds", "<p>Payments are processed by Apple or Google, and refunds are governed by their policies. You can request a refund at <a href=\"https://reportaproblem.apple.com\" target=\"_blank\" rel=\"noopener\">reportaproblem.apple.com</a> or via your Google Play order history.</p>"),
       ("Privacy", "<p>Your use of the Game is also governed by the <a href=\"/privacy/airknot/\">Airknot Privacy Policy</a>, which is incorporated into this Agreement by reference.</p>"),
       ("Intellectual property", "<p>The Game, its design, levels, sounds and other original content, and all related intellectual property rights, are owned by us or our licensors. Airport data is derived from OurAirports. You may not use any trademarks, logos or other proprietary designations without our prior written consent.</p>"),
@@ -796,8 +815,8 @@ def terms_flightlines():
       ("Entire agreement", "<p>This Agreement, together with the Privacy Policy and the applicable store terms, constitutes the entire agreement between you and us regarding the Game and supersedes all prior communications and proposals.</p>"),
       ("Contact", f"<p>Questions about these terms: <a href=\"mailto:{e}\">{e}</a>.</p>"),
     ]
-    intro = "<strong>In short:</strong> Airknot is a free puzzle game with ads. One optional purchase, “Remove ads”, is paid once and never renews. The game is not air traffic control training."
-    legal_page("/terms/airknot/", "Terms of Service", "Airknot", sections, intro, "t-flightlines", updated="25 December 2026")
+    intro = "<strong>In short:</strong> Airknot is a free puzzle game with ads. Optional purchases are paid once and never renew. The game is not air traffic control training."
+    legal_page("/terms/airknot/", "Terms of Service", "Airknot", sections, intro, "t-flightlines", updated=AIRKNOT_11_DATE, effective=AIRKNOT_11_DATE)
 
 def redirect(path, to):
     write(path, f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body style="background:#f6f7fb;color:#0b1533;font-family:system-ui;padding:40px"><a href="{to}" style="color:#0a3492">Continue to {to}</a></body></html>\n')
@@ -822,6 +841,7 @@ for k in ORDER: page_app(k)
 # NavCalc: the policy is maintained in the app repository (Antonchik/navcalcapp, web/privacy.html)
 legal_from_file("/privacy/navcalc/", NAVCALC_POLICY, "NavCalc", "t-navcalc")
 privacy_pilotiq()
+privacy_airknot()
 terms_pilotiq()
 terms_flightlines()
 redirect("/pilotiq_tos/", "/terms/pilotiq/")
