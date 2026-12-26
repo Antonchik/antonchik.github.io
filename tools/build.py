@@ -110,29 +110,28 @@ APPS = {
    store_names="the App Store and Google Play",
    fullname="Airknot: Air Traffic Puzzle",
    tagline="Untangle the skies.",
-   short="A calm, clever puzzle about planes and their contrails. Tap a plane and it flies straight ahead; it can only leave if nothing is in its way. Find the right order and clear every plane. The higher, the stranger. Free, with optional purchases.",
+   short="A calm, clever puzzle about planes and their contrails. Tap a plane and it flies straight ahead; it can only leave if nothing is in its way. Find the right order and clear every plane. Free, with one optional purchase that removes ads.",
+   shots=[("Untangle the skies","Level 25: planes and contrails on a calm sky, tap in the right order"),("Two looks","Level 47 in the green radar-scope look"),("Airport of the day","The daily puzzle with the runways of a real airport under the board and a fact about it"),("Many shapes","Level 36: the board in the shape of a plane"),("Sky is clear","Level cleared with three stars and the chain bonus")],
+   shot_size=(540, 1170), shot_style="art", shot_tag="2026",
    category="Games · Puzzle", email="airknot@antonchik.com",
    platforms="iOS · Android",
    stores=[("apple","Download on the","App Store","https://apps.apple.com/app/id6850447491"),
            ("play","Get it on","Google Play","https://play.google.com/store/apps/details?id=com.antonchik.flightlines")],
    features=[
      ("Tap a plane, watch it fly","A plane flies straight ahead and can only leave if nothing is in its way up to the edge of the sky. Its white contrail follows like a snake."),
-     ("1000 levels, no two alike","From a few planes to a sky of a hundred. The higher, the stranger."),
+     ("500 levels","From a few planes to a sky of a hundred."),
      ("Every board is solvable","No luck, only order: find the right sequence and clear every plane without a collision."),
      ("Storms, fuel and more","Storms, fuel, fog, restricted airspace and medevac flights keep the puzzles fresh."),
-     ("Daily puzzle and calendar","Every daily puzzle has a real airport of its own, whose runways show through under the board, and one fact about it. A calendar keeps all of them."),
-     ("Free flight and boosters","Endless new boards after the campaign. Boosters — hint, tow, radar, safety net and a spare attempt — help when you are stuck."),
-     ("Medals and notes from the last shift","Collect medals as you clear the sky, and read the notes from the last shift: they tell a story."),
+     ("Daily puzzle","A new puzzle every day. Each has a real airport of its own, whose runways show through under the board, and one fact about it."),
+     ("Free flight and boosters","Endless new boards after the campaign. Boosters — hint, tow, radar and shield — help when you are stuck."),
      ("ATC radio","English ATC-style radio calls and optional airfield ambience."),
      ("Calm by design","Light and dark design, gentle haptics, and it plays offline."),
-     ("An optional Shop","Small packs of boosters and a purchase that removes the ads between levels. Every level can be cleared without paying."),
-     ("Your progress, your cloud","On iPhone and iPad your progress is kept in your own iCloud. Game Center is optional."),
      ("Five languages","English, Russian, Polish, Spanish and French."),
    ],
    faq=[
-     ("Is Airknot free?","Yes. The game is free and shows ads. Every purchase is optional, paid once and never a subscription, and every level can be cleared without paying. “No ads” removes the ads between levels, adds 10 hints and gives a fourth attempt on each level. Rewarded ads stay available if you choose to watch them for an extra booster, an extra attempt or a double daily reward."),
-     ("Do I need an account or an internet connection?","No account is needed and the game plays offline. Your progress, stars, medals and streaks are stored on your device. On iPhone and iPad a copy is kept in your own iCloud; on Android the system’s own backup may keep one in your Google account. Without a copy, deleting the game deletes your progress."),
-     ("How do I restore my purchase?","Open Settings in the game and tap “Restore purchases” while signed in to the store account you bought it with. If it does not work, email support with the date of purchase. Booster packs cannot be restored through the store: boosters you have not used are kept with your progress, on your device and in the copy your own cloud may hold."),
+     ("Is Airknot free?","Yes. Everything is free; the game shows ads. One optional in-app purchase, “Remove ads”, removes the ads between levels and adds 10 hints. Rewarded ads stay available if you choose to watch them for an extra booster, an extra attempt or a double daily reward."),
+     ("Do I need an account or an internet connection?","No account is needed and the game plays offline. Your progress, stars and streaks are stored on your device only."),
+     ("How do I restore my purchase?","Open Settings in the game and tap “Restore purchases” while signed in to the Apple ID or Google account you bought it with. If it does not work, email support with the date of purchase."),
      ("How do I change my ad choices?","In the game, open Settings → Privacy choices to review your consent. On iPhone you can also change tracking permission in Settings → Privacy &amp; Security → Tracking."),
      ("Can I use it to train for air traffic control?","No. Airknot is a puzzle game. It is not air traffic control training and must not be used for real flight or ATC operations. The radio calls are stylised and the airport layouts are simplified."),
    ],
@@ -484,8 +483,8 @@ DOCS = [
   ("Privacy Policy","NavCalc","/privacy/navcalc/",*source_date(NAVCALC_POLICY)),
   ("Privacy Policy","Pilotiq","/privacy/pilotiq/","25 Dec 2026","2026-12-25"),
   ("Terms of Service","Pilotiq","/terms/pilotiq/","25 Dec 2026","2026-12-25"),
-  ("Privacy Policy","Airknot","/privacy/airknot/","[date]","2026-12-26"),
-  ("Terms of Service","Airknot","/terms/airknot/","[date]","2026-12-26"),
+  ("Privacy Policy","Airknot","/privacy/airknot/","26 Dec 2026","2026-12-26"),
+  ("Terms of Service","Airknot","/terms/airknot/","26 Dec 2026","2026-12-26"),
 ]
 def docs_table():
     out = '<div class="docs reveal">'
@@ -779,7 +778,7 @@ def terms_pilotiq():
     intro = "<strong>In short:</strong> Pilotiq is an independent study aid, not affiliated with ULC or EASA. Premium is available as a 1-month or 3-month auto-renewing subscription, or as a one-time Lifetime purchase. Subscriptions are managed — and cancelled — in your App Store or Google Play account."
     legal_page("/terms/pilotiq/", "Terms of Service", "Pilotiq", sections, intro, "t-pilotiq", updated="25 December 2026")
 
-AIRKNOT_11_DATE = "[DATE OF PUBLICATION]"   # replace with the real date on the day the 1.1 documents go live
+AIRKNOT_11_DATE = "26 December 2026"   # replace with the real date on the day the 1.1 documents go live
 
 def privacy_airknot():
     e = APPS["flightlines"]["email"]
