@@ -624,3 +624,18 @@ body.t-pilotiq .band .btn--primary{ background:#fff; border-color:#fff; color:va
 .akd__btn--on:hover{ background:#2a3858; color:#fff; }
 .akd__over{ background:rgba(240,232,243,.8); }
 .akd__shadow{ display:none; }
+
+/* dark night variant: white planes and lines on deep navy */
+.akd .demo__body{ background:#0b1730; color:#cfd8ea; }
+.akd__top, .akd .demo__note{ color:#9fb0cd; }
+.akd__trail{ stroke:#c9d4e8; }
+.akd__pl.is-flying .akd__trail{ stroke:#fff; }
+.akd__att svg path{ fill:#f2f5fb; }
+.akd__att svg.is-lost path{ fill:#3a4a6a; }
+.akd__btn{ border-color:#4a5b7e; color:#e6ecf7; }
+.akd__btn:hover{ border-color:#fff; color:#fff; }
+.akd__btn--on{ background:#f2f5fb; border-color:#f2f5fb; color:#0b1730; }
+.akd__btn--on:hover{ background:#fff; color:#0b1730; }
+.akd__over{ background:rgba(11,23,48,.8); }
+.akd__card strong{ color:#fff; } .akd__card span{ color:#b9c6df; }
+.akd__halo{ fill:#fff; }

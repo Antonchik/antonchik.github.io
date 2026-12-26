@@ -5,7 +5,7 @@
   "use strict";
   var LEVEL = {"W":7,"H":9,"planes":[{"cells":[[4,3],[4,2],[3,2],[3,1]],"d":"S"},{"cells":[[1,7],[2,7],[2,6],[3,6],[4,6]],"d":"W"},{"cells":[[6,3],[6,4],[5,4],[5,3]],"d":"N"},{"cells":[[2,3],[2,4],[2,5],[3,5],[4,5],[5,5]],"d":"N"},{"cells":[[6,6],[5,6],[5,7],[5,8]],"d":"E"},{"cells":[[0,7],[0,8],[1,8],[2,8]],"d":"N"},{"cells":[[2,1],[2,2],[1,2],[0,2],[0,1]],"d":"N"},{"cells":[[3,0],[2,0],[1,0],[1,1]],"d":"E"},{"cells":[[4,0],[4,1],[5,1],[6,1]],"d":"N"},{"cells":[[3,8],[3,7],[4,7]],"d":"S"}]};
   var C = 36, W = LEVEL.W, H = LEVEL.H, VW = W * C, VH = H * C, ATT = 3;
-  var COLORS = ["#1c2742"], WARN = "#e3a13b";
+  var COLORS = ["#f2f5fb"], WARN = "#e3a13b";
   var DIRS = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] }, ANG = { N: 0, E: 90, S: 180, W: 270 };
   var PLANE = "M0 -20C1.9 -20 2.6 -17 2.6 -14L2.6 -5L18 3L18 6.5L2.6 2.5L2.4 11L7 14.500L7 17L0 15.500L-7 17L-7 14.500L-2.4 11L-2.6 2.5L-18 6.5L-18 3L-2.6 -5L-2.6 -14C-2.6 -17 -1.9 -20 0 -20Z";
   var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,7 +60,7 @@
     el("rect", { x: 0, y: 0, width: VW, height: VH, rx: 16 }, clip);
     var bg = el("g", { "clip-path": "url(#" + clip.id + ")" }, svg);
     var grad = el("linearGradient", { id: clip.id + "g", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    el("stop", { offset: 0, "stop-color": "#dcdcf2" }, grad); el("stop", { offset: 1, "stop-color": "#f9dfc8" }, grad);
+    el("stop", { offset: 0, "stop-color": "#0f1d36" }, grad); el("stop", { offset: 1, "stop-color": "#1b3050" }, grad);
     el("rect", { x: 0, y: 0, width: VW, height: VH, fill: "url(#" + grad.id + ")" }, bg);
     var layer = el("g", {}, bg);
 
