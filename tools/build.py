@@ -278,7 +278,18 @@ def instrument():
   <p class="wt__hint js-only">Drag the <b>heading</b> marker or the tip of the <b>wind</b> arrow — the triangle is solved live.</p>
 </div>'''
 
+AKD = '''<div class="demo js-only akd" data-akd>
+          <div class="demo__bar"><span>Airknot</span><small>Level 1 · try it</small></div>
+          <div class="demo__body">
+            <div class="akd__top"><div class="akd__att" role="img"></div><div class="akd__left" aria-live="polite"></div></div>
+            <div class="akd__wrap"><div class="akd__board"></div><div class="akd__over" hidden></div></div>
+            <p class="akd__msg demo__note" aria-live="polite"></p>
+            <div class="akd__btns"><button type="button" class="akd__btn" data-akd-hint>Hint</button><button type="button" class="akd__btn" data-akd-restart>Restart</button></div>
+          </div>
+        </div>'''
+
 DEMOS = {
+ "flightlines": AKD,
  "navcalc": '''<div class="demo js-only" id="cv">
           <div class="demo__bar"><span>NavCalc</span><small>Converter · live preview</small></div>
           <div class="demo__body">
@@ -421,6 +432,7 @@ def page_index():
 </section>
 
 <script defer src="/assets/live.js"></script>
+<script defer src="/assets/airknot-demo.js"></script>
 <section class="wrap">
   <div class="card band reveal">
     <div class="grid-lines" aria-hidden="true"></div><div class="band__glow" aria-hidden="true"></div>
@@ -521,6 +533,7 @@ def page_legal():
 
 def page_app(k):
     a = APPS[k]
+    has_demo = k == "flightlines"
     s = head(f'{a["name"]} — {a["tagline"]}', a["short"], a["page"], a["tint"])
     feats = "".join(f'<article class="card feature reveal" data-d="{i%3}"><span class="n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></article>' for i,(t,d) in enumerate(a["features"]))
     soon = soon_row = a.get("status") == "soon"
@@ -534,7 +547,7 @@ def page_app(k):
     shots_section = f'''<section class="section">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow reveal"><span class="idx">01</span> / Inside the app</span>
+      <span class="eyebrow reveal"><span class="idx">{"02" if has_demo else "01"}</span> / Inside the app</span>
       <h2 class="reveal">Clear screens, <span class="serif">zero clutter.</span></h2>
       <p class="lead reveal" data-d="1">Screenshots from the App Store listing of the current version.</p>
     </div>
@@ -543,7 +556,21 @@ def page_app(k):
 </section>
 
 ''' if shots else ""
-    n_feat, n_sup = ("02", "03") if shots else ("01", "02")
+    n0 = 1 + (1 if shots else 0) + (1 if has_demo else 0)
+    n_feat, n_sup = "%02d" % n0, "%02d" % (n0 + 1)
+    demo_section = f'''<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal"><span class="idx">01</span> / Try it</span>
+      <h2 class="reveal">Clear a tiny sky. <span class="serif">Tap a plane.</span></h2>
+      <p class="lead reveal" data-d="1">Ten planes and one rule: a plane can only leave if nothing is in its way. Find the right order, and watch your attempts.</p>
+    </div>
+    <div class="akd-stage reveal">{AKD}</div>
+  </div>
+</section>
+<script defer src="/assets/airknot-demo.js"></script>
+
+''' if has_demo else ""
     rate = "".join(f'<a class="btn{" btn--primary" if i == 0 else ""}" href="{h}" target="_blank" rel="noopener">{t}{" " + I["arrow"] if i == 0 else ""}</a>' for i,(t,h) in enumerate(a.get("review", [])))
     if soon:
         band = f'''<span class="eyebrow"><span class="dot"></span>Coming soon</span>
@@ -580,7 +607,7 @@ def page_app(k):
   </div>
 </section>
 
-{shots_section}<section class="section">
+{demo_section}{shots_section}<section class="section">
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow reveal"><span class="idx">{n_feat}</span> / Features</span>
