@@ -89,6 +89,7 @@
       var h = at(p.path, p.L, p.u0 + s), sc = (0.62 + 0.2 * fade);
       var tr = "translate(" + f(h[0]) + " " + f(h[1]) + ") rotate(" + ANG[p.d] + ") scale(" + sc.toFixed(3) + ")";
       p.glyph.setAttribute("transform", tr);
+      p.halo.setAttribute("cx", f(h[0])); p.halo.setAttribute("cy", f(h[1]));
       p.shadow.setAttribute("transform", "translate(" + f(h[0] + 3 + fade * 7) + " " + f(h[1] + 4 + fade * 9) + ") rotate(" + ANG[p.d] + ") scale(" + sc.toFixed(3) + ")");
       p.glyph.style.opacity = 1 - fade; p.shadow.style.opacity = (1 - fade) * 0.18;
     }

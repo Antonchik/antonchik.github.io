@@ -639,3 +639,6 @@ body.t-pilotiq .band .btn--primary{ background:#fff; border-color:#fff; color:va
 .akd__over{ background:rgba(11,23,48,.8); }
 .akd__card strong{ color:#fff; } .akd__card span{ color:#b9c6df; }
 .akd__halo{ fill:#fff; }
+
+.akd__pl.is-hint .akd__trail{ stroke:#fff; }
+.akd__halo{ pointer-events:none; }
