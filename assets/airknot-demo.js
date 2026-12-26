@@ -5,7 +5,7 @@
   "use strict";
   var LEVEL = {"W":7,"H":9,"planes":[{"cells":[[4,3],[4,2],[3,2],[3,1]],"d":"S"},{"cells":[[1,7],[2,7],[2,6],[3,6],[4,6]],"d":"W"},{"cells":[[6,3],[6,4],[5,4],[5,3]],"d":"N"},{"cells":[[2,3],[2,4],[2,5],[3,5],[4,5],[5,5]],"d":"N"},{"cells":[[6,6],[5,6],[5,7],[5,8]],"d":"E"},{"cells":[[0,7],[0,8],[1,8],[2,8]],"d":"N"},{"cells":[[2,1],[2,2],[1,2],[0,2],[0,1]],"d":"N"},{"cells":[[3,0],[2,0],[1,0],[1,1]],"d":"E"},{"cells":[[4,0],[4,1],[5,1],[6,1]],"d":"N"},{"cells":[[3,8],[3,7],[4,7]],"d":"S"}]};
   var C = 36, W = LEVEL.W, H = LEVEL.H, VW = W * C, VH = H * C, ATT = 3;
-  var COLORS = ["#1f3a60", "#2a62c9", "#1d8a99", "#51688f"], WARN = "#e3a13b";
+  var COLORS = ["#1c2742"], WARN = "#e3a13b";
   var DIRS = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] }, ANG = { N: 0, E: 90, S: 180, W: 270 };
   var PLANE = "M0 -20C1.9 -20 2.6 -17 2.6 -14L2.6 -5L18 3L18 6.5L2.6 2.5L2.4 11L7 14.500L7 17L0 15.500L-7 17L-7 14.500L-2.4 11L-2.6 2.5L-18 6.5L-18 3L-2.6 -5L-2.6 -14C-2.6 -17 -1.9 -20 0 -20Z";
   var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,10 +60,8 @@
     el("rect", { x: 0, y: 0, width: VW, height: VH, rx: 16 }, clip);
     var bg = el("g", { "clip-path": "url(#" + clip.id + ")" }, svg);
     var grad = el("linearGradient", { id: clip.id + "g", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    el("stop", { offset: 0, "stop-color": "#f7f9fd" }, grad); el("stop", { offset: 1, "stop-color": "#e4eaf4" }, grad);
+    el("stop", { offset: 0, "stop-color": "#dcdcf2" }, grad); el("stop", { offset: 1, "stop-color": "#f9dfc8" }, grad);
     el("rect", { x: 0, y: 0, width: VW, height: VH, fill: "url(#" + grad.id + ")" }, bg);
-    for (var x = 1; x < W; x++) el("line", { x1: x * C, y1: 0, x2: x * C, y2: VH, stroke: "#25406b", "stroke-opacity": ".07" }, bg);
-    for (var y = 1; y < H; y++) el("line", { x1: 0, y1: y * C, x2: VW, y2: y * C, stroke: "#25406b", "stroke-opacity": ".07" }, bg);
     var layer = el("g", {}, bg);
 
     var planes = LEVEL.planes.map(function (p, i) {
@@ -76,9 +74,9 @@
       var L = lengths(path), u0 = (n - 1) * C, color = COLORS[i % COLORS.length];
       var g = el("g", { class: "akd__pl", tabindex: 0, role: "button", "aria-label": "Plane " + (i + 1) + ", heading " + ({ N: "north", E: "east", S: "south", W: "west" })[p.d] }, layer);
       var halo = el("circle", { class: "akd__halo", r: C * 0.62 }, g);
-      var trail = el("path", { class: "akd__trail", fill: "none", "stroke-width": C * 0.26, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      var trail = el("path", { class: "akd__trail", fill: "none", "stroke-width": C * 0.09, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
       var shadow = el("path", { d: PLANE, class: "akd__shadow" }, g);
-      var glyph = el("path", { d: PLANE, class: "akd__glyph", stroke: "#fff", "stroke-width": 1.4, "stroke-linejoin": "round" }, g);
+      var glyph = el("path", { d: PLANE, class: "akd__glyph" }, g);
       var hit = el("path", { class: "akd__hit", fill: "none", "stroke-width": C * 0.95, "stroke-linecap": "round", "stroke-linejoin": "round", d: rounded(slice(path, L, 0, u0), 10) }, g);
       g.style.setProperty("--c", color);
       return { i: i, cells: cells, n: n, d: p.d, dir: dir, rayCells: rayCells, edge: edge, smax: smax, path: path, L: L, u0: u0, gone: false, g: g, trail: trail, glyph: glyph, shadow: shadow, halo: halo, hit: hit, color: color };
@@ -87,8 +85,8 @@
     var attempts, busy, over, mistakes, owner;
     function draw(p, s, fade) {
       var pts = slice(p.path, p.L, s, p.u0 + s);
-      p.trail.setAttribute("d", rounded(pts, 11));
-      var h = at(p.path, p.L, p.u0 + s), sc = (0.82 + 0.3 * fade);
+      p.trail.setAttribute("d", rounded(pts, 9));
+      var h = at(p.path, p.L, p.u0 + s), sc = (0.62 + 0.2 * fade);
       var tr = "translate(" + f(h[0]) + " " + f(h[1]) + ") rotate(" + ANG[p.d] + ") scale(" + sc.toFixed(3) + ")";
       p.glyph.setAttribute("transform", tr);
       p.shadow.setAttribute("transform", "translate(" + f(h[0] + 3 + fade * 7) + " " + f(h[1] + 4 + fade * 9) + ") rotate(" + ANG[p.d] + ") scale(" + sc.toFixed(3) + ")");

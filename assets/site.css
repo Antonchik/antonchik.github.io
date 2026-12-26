@@ -609,3 +609,18 @@ body.t-pilotiq .band .btn--primary{ background:#fff; border-color:#fff; color:va
 .akd__card strong{ font-size:20px; letter-spacing:-.03em; color:var(--ink); }
 .akd__card span{ font-size:13.5px; color:var(--text-2); line-height:1.4; }
 @keyframes akd-in{ from{ opacity:0; } }
+
+/* Airknot demo: match the store look (calm pastel sky, thin slate trails, navy planes) */
+.akd .demo__bar{ background:#13233d; color:#eef2fa; }
+.akd .demo__bar small{ color:#e3a13b; }
+.akd__trail{ stroke:#3a4a66; }
+.akd__pl.is-flying .akd__trail{ stroke:#1c2742; }
+.akd__board{ box-shadow:none; }
+.akd__svg{ border-radius:18px; }
+.akd__att svg path{ fill:#1c2742; }
+.akd__btn{ background:transparent; border-color:#9aa3b8; color:#1c2742; }
+.akd__btn:hover{ border-color:#1c2742; color:#1c2742; }
+.akd__btn--on{ background:#1c2742; border-color:#1c2742; }
+.akd__btn--on:hover{ background:#2a3858; color:#fff; }
+.akd__over{ background:rgba(240,232,243,.8); }
+.akd__shadow{ display:none; }
