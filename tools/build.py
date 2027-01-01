@@ -10,7 +10,7 @@ SITE = "https://anton.antonchik.com"
 UPDATED = "23 November 2026"
 UPDATED_ISO = "2026-11-23"
 UPDATED_SHORT = "23 Nov 2026"
-SITE_LASTMOD = "2026-12-19"   # last change to the non-document pages (sitemap)
+SITE_LASTMOD = "2027-01-01"   # last change to the non-document pages (sitemap)
 KOFI = "https://ko-fi.com/K3K56CCST"
 DEV_EMAIL = "support@antonchik.com"
 
@@ -46,7 +46,7 @@ APPS = {
           ("Your cockpit, your look","Settings: Classic or Modern style, dark, Night mode and three app icons"),("Night mode","Night mode: red on black for a dark cockpit"),
           ("Watched aerodromes","Watched aerodromes: flight category and weather at a glance"),("Reference","Reference: airlines, aircraft types, alphabet, abbreviations, AIRAC and weather codes")],
    tagline="The flight navigation computer, rebuilt for your pocket.",
-   short="An aviation calculator and reference for pilots, navigators and dispatchers — wind triangles, holding patterns, approach and cold-temperature corrections, METAR and TAF in plain words, ISA and a complete reference. No ads, no account, no subscription.",
+   short="An aviation calculator and reference for pilots, navigators and dispatchers — wind triangles, holding patterns, approach and cold-temperature corrections, METAR and TAF in plain words, ISA, a complete reference and a NOTAM briefing. No ads, no account. The calculators, aerodromes and the latest METAR and TAF need no purchase.",
    category="Aviation · Utilities", email="navcalc@antonchik.com",
    platforms="iOS · Android",
    stores=[("apple","Download on the","App Store","https://apps.apple.com/app/navcalc/id1586660769"),
@@ -58,12 +58,14 @@ APPS = {
      ("Meteo","International Standard Atmosphere at any altitude, exact CAS, TAS and Mach, QNH and QFE, pressure and density altitude, cloud base and freezing level."),
      ("Weather in plain words","METAR and TAF for any airport by ICAO or IATA code. Tap any group of a report to read what it means, even if you have never decoded a METAR. Saved reports stay available offline."),
      ("Geodesy","Distance and bearing on WGS-84 or PZ-90, magnetic variation (World Magnetic Model 2025), intersection of radials, distance to the horizon and the elevation of any point."),
-     ("Reference","About 7,700 airports with runways and frequencies, airlines, aircraft types, registration prefixes, about 1,000 abbreviations, METAR and TAF codes, the phonetic alphabet with audio, Morse code and the AIRAC calendar."),
-     ("Look and feel","Classic or Modern style, light or dark, and a red-on-black Night mode for night flights. Units in one choice (ICAO, Metric or US), a start screen of your choice, text size from 100 to 140 % and a help button on every screen, in English, Russian, Spanish and French."),
-     ("NavCalc Pro","One in-app purchase, no subscription: the final approach profile, a METAR trend table for the last 3 hours, watched and recent aerodromes, saved reports and airport data offline, and background refresh. Everything else is free."),
+     ("Aerodromes and reference","About 13,000 aerodromes with runways and frequencies where available, shown on the map, plus airlines, aircraft types, registration prefixes, about 1,000 abbreviations, METAR and TAF codes, the phonetic alphabet with audio, Morse code and the AIRAC calendar."),
+     ("Look and feel","Classic or Modern style, light or dark, and a red-on-black Night mode for night flights. Units in one choice (ICAO, Metric or US), a start screen of your choice, text size from 100 to 140 %, a help button on every screen and shortcuts on the app icon, in English, Russian, Spanish, French and Arabic (beta)."),
+     ("NOTAM briefing","Current and upcoming NOTAM on the aerodrome card, with FIR NOTAM within 30 NM where available, for more than 5,000 aerodromes in about 200 countries and territories. Received NOTAM stay on the phone and show offline. A separate subscription, sold apart from NavCalc Pro and not available in every region; the number of aerodromes changes daily and coverage may be incomplete."),
+     ("NavCalc Pro","One in-app purchase, no subscription: the final approach profile, a METAR trend table for the last 3 hours, watched and recent aerodromes, saved reports and airport data offline, and background refresh. The calculators, the aerodrome list and the latest METAR and TAF stay free."),
    ],
    faq=[
-     ("Does NavCalc show ads or need an account?","No. There are no ads, no account and no subscription. Everything is free except the optional one-time NavCalc Pro purchase."),
+     ("Does NavCalc show ads or need an account?","No. There are no ads and no account. The calculators, the aerodrome list and the latest METAR and TAF need no purchase. Two things are optional: the one-time NavCalc Pro purchase, and the NOTAM briefing, which is a separate subscription."),
+     ("What is the NOTAM briefing, and how much does it cost?","A subscription, separate from NavCalc Pro and not available in every region: current and upcoming NOTAM on the aerodrome card for more than 5,000 aerodromes in about 200 countries and territories, shown offline once received. Monthly, 3-month and yearly plans; the yearly plan can start with a 7-day trial, which the app shows before purchase when it applies. It renews automatically unless cancelled before the end of the period; manage or cancel it in your store account settings. Weather and NOTAM may be missing for some aerodromes, so always check official sources."),
      ("What does NavCalc Pro include, and how do I restore it?","Pro adds the final approach profile, the METAR trend table with the reports of the last 3 hours, watched and recent aerodromes, the history of saved reports, runways and frequencies offline, and background refresh of watched aerodromes. It is a single purchase, not a subscription. To restore it on a new device, use the restore option in the app while signed in to the store account you bought it with."),
      ("Are the calculations suitable for real flight planning?","NavCalc is a training and reference tool. It follows published standards (ICAO Doc 8168, PANS-OPS, the ICAO Standard Atmosphere), but it does not replace approved flight documentation, charts or your aircraft’s navigation equipment. Always verify results against official sources."),
      ("Where does the weather data come from?","METAR and TAF come from aviationweather.gov, the US Aviation Weather Center. It is not an official briefing source: use it for reference only."),
